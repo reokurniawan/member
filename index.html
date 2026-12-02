@@ -785,6 +785,10 @@ lucide.createIcons();
                                 <i data-lucide="camera" class="w-4 h-4 text-slate-500"></i>
                                 <span>Absen Clock In / Out</span>
                             </a>
+                            <a href="#laporankunjungan" onclick="showAppSection('laporankunjungan'); toggleMenu()" id="nav-link-laporankunjungan" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition">
+                                <i data-lucide="clipboard-list" class="w-4 h-4 text-slate-500"></i>
+                                <span>Laporan Kunjungan</span>
+                            </a>
                             <a href="#analitik" onclick="showAppSection('analitik'); toggleMenu()" id="nav-link-analitik" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition">
                                 <i data-lucide="bar-chart-3" class="w-4 h-4 text-slate-500"></i>
                                 <span>Analitik Video</span>
@@ -953,7 +957,7 @@ lucide.createIcons();
                     </div>
 
                     <!-- Kotak Menu Cepat -->
-                    <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+                    <div class="grid grid-cols-3 md:grid-cols-4 gap-3">
                         <button type="button" onclick="showAppSection('trackermisi')" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col items-center gap-2 hover:border-slate-900 transition active:scale-95">
                             <span class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center"><i data-lucide="list-checks" class="w-5 h-5"></i></span>
                             <span class="text-[11px] font-extrabold text-slate-800 text-center leading-tight">Laporan</span>
@@ -961,6 +965,10 @@ lucide.createIcons();
                         <button type="button" onclick="showAppSection('absen')" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col items-center gap-2 hover:border-slate-900 transition active:scale-95">
                             <span class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center"><i data-lucide="camera" class="w-5 h-5"></i></span>
                             <span class="text-[11px] font-extrabold text-slate-800 text-center leading-tight">Absen</span>
+                        </button>
+                        <button type="button" onclick="showAppSection('laporankunjungan')" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col items-center gap-2 hover:border-slate-900 transition active:scale-95">
+                            <span class="w-11 h-11 rounded-xl bg-rose-500/10 text-rose-700 flex items-center justify-center"><i data-lucide="clipboard-list" class="w-5 h-5"></i></span>
+                            <span class="text-[11px] font-extrabold text-slate-800 text-center leading-tight">Lapor Kunjungan</span>
                         </button>
                         <button type="button" onclick="showAppSection('ruangbaca')" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col items-center gap-2 hover:border-slate-900 transition active:scale-95">
                             <span class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-700 flex items-center justify-center"><i data-lucide="book-open" class="w-5 h-5"></i></span>
@@ -1168,6 +1176,72 @@ lucide.createIcons();
 
             <!-- ========================================================= -->
             <!-- SUB-HALAMAN MEMBER: TRACKER STATUS LAPORAN                   -->
+            <!-- ========================================================= -->
+            <!-- SUB-HALAMAN BARU: LAPORAN KUNJUNGAN MEMBER                -->
+            <!-- ========================================================= -->
+            <section id="sec-laporankunjungan" class="hidden max-w-3xl mx-auto px-4 py-8 w-full space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center gap-2">
+                        <i data-lucide="clipboard-list" class="w-5 h-5 text-slate-700"></i>
+                        <h3 class="font-extrabold text-slate-900 text-base">Laporan Kunjungan</h3>
+                    </div>
+                    <form onsubmit="submitVisitReport(event)" class="p-6 space-y-5">
+                        <div class="relative bg-slate-900 rounded-2xl overflow-hidden aspect-[4/3] max-w-md mx-auto">
+                            <video id="lap-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                            <img id="lap-preview" alt="Foto laporan" class="hidden absolute inset-0 w-full h-full object-cover bg-slate-900">
+                            <div id="lap-cam-msg" class="absolute inset-0 flex items-center justify-center text-center text-xs text-slate-300 p-6">Meminta izin kamera...</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+                            <button type="button" id="lap-btn-shot" onclick="lapTakePhoto()" class="py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs transition flex items-center justify-center gap-2">
+                                <i data-lucide="camera" class="w-4 h-4"></i> Ambil Foto
+                            </button>
+                            <button type="button" id="lap-btn-flip" onclick="lapFlipCamera()" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs transition flex items-center justify-center gap-2">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Ganti Kamera
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-slate-400 text-center leading-relaxed">Foto wajib diambil langsung dari kamera web ini (tidak bisa unggah dari galeri). Jam dan lokasi otomatis tercetak di foto.</p>
+
+                        <div class="p-3 rounded-xl border border-slate-200 text-xs flex items-start gap-2 bg-white">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-slate-500 mt-0.5 shrink-0"></i>
+                            <div id="lap-loc" class="font-medium text-slate-600">Meminta izin lokasi...</div>
+                        </div>
+
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Kunjungan <span class="text-rose-500">*</span></label>
+                                <input type="text" id="lap-kunjungan" maxlength="150" placeholder="Contoh: Kunjungan ke toko / instansi / klien" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Nama Orang yang Ditemui <span class="text-rose-500">*</span></label>
+                                <input type="text" id="lap-nama" maxlength="100" placeholder="Nama lengkap" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">No. WhatsApp <span class="text-rose-500">*</span></label>
+                                <input type="tel" id="lap-wa" inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Keterangan <span class="text-rose-500">*</span></label>
+                                <textarea id="lap-ket" rows="4" maxlength="1000" placeholder="Hasil / catatan kunjungan..." class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="lap-btn-send" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm transition flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i data-lucide="send" class="w-4 h-4"></i> Kirim Laporan ke Admin
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center gap-2">
+                        <i data-lucide="history" class="w-5 h-5 text-slate-700"></i>
+                        <h3 class="font-extrabold text-slate-900 text-base">Riwayat Laporan Kunjungan Saya</h3>
+                    </div>
+                    <div id="lap-history" class="divide-y divide-slate-100">
+                        <p class="p-4 text-center text-xs text-slate-400">Belum ada laporan kunjungan.</p>
+                    </div>
+                </div>
+            </section>
+
             <!-- ========================================================= -->
             <section id="sec-trackermisi" class="hidden max-w-5xl mx-auto px-4 py-8 w-full space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
@@ -1765,6 +1839,15 @@ lucide.createIcons();
                         <div>
                             <h3 class="text-sm font-extrabold text-slate-900 leading-snug">Data Absensi</h3>
                             <p class="text-[11px] text-slate-500 mt-1 leading-snug">Clock in/out, selfie & lokasi member</p>
+                        </div>
+                    </button>
+                    <button type="button" id="admin-tab-btn-kunjungan" onclick="switchAdminTab('kunjungan')" class="admin-card group relative text-left bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col gap-3 transition">
+                        <div class="admin-card-icon w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:#ffe4e6;color:#be123c">
+                            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">Laporan Kunjungan</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-snug">Foto, lokasi, jam & data orang yang ditemui</p>
                         </div>
                     </button>
                     <button type="button" id="admin-tab-btn-tokotopup" onclick="switchAdminTab('tokotopup')" class="admin-card group relative text-left bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col gap-3 transition">
@@ -2460,6 +2543,33 @@ lucide.createIcons();
                         </table>
                     </div>
                 </div>
+                <!-- ADMIN SUB-TAB BARU: LAPORAN KUNJUNGAN MEMBER -->
+                <div id="admin-subtab-kunjungan" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <h3 class="font-extrabold text-slate-900 text-base">Laporan Kunjungan Member <span id="admin-vis-count" class="text-xs font-medium text-slate-400"></span></h3>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="date" id="admin-vis-date" onchange="renderAdminVisits()" class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
+                            <button type="button" onclick="document.getElementById('admin-vis-date').value=''; renderAdminVisits();" class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl">Semua Tanggal</button>
+                            <input type="text" id="admin-vis-search" oninput="renderAdminVisits()" placeholder="Cari member / kunjungan / nama..." class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[900px] text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200">
+                                    <th class="p-3">Member</th>
+                                    <th class="p-3">Waktu</th>
+                                    <th class="p-3">Kunjungan</th>
+                                    <th class="p-3">Ditemui</th>
+                                    <th class="p-3">Keterangan</th>
+                                    <th class="p-3">Foto & Lokasi</th>
+                                    <th class="p-3 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-vis-body"><tr><td colspan="7" class="p-4 text-center text-slate-400">Memuat laporan kunjungan...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
                 <div id="admin-subtab-tokotopup" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="p-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100">
                         <div>
@@ -2984,6 +3094,8 @@ lucide.createIcons();
         // Karya (artikel/berita/opini/resensi) & absensi clock in/out
         const KARYA_COL = collection(db, 'artifacts', appId, 'public', 'data', 'karya');
         const ATT_COL = collection(db, 'artifacts', appId, 'public', 'data', 'attendance');
+        // Laporan kunjungan member (foto + lokasi + jam + data orang yang ditemui)
+        const VISIT_COL = collection(db, 'artifacts', appId, 'public', 'data', 'visit_reports');
 
         // Global State
         window.currentUserProfile = null;
@@ -3337,7 +3449,7 @@ lucide.createIcons();
                 try { karyaId = decodeURIComponent(pageId.slice(6)); } catch (e) { karyaId = pageId.slice(6); }
                 pageId = 'karyadetail';
             }
-            const sections = ['beranda', 'trackermisi', 'analitik', 'riwayat', 'transaksi', 'ecomerce', 'affiliate', 'riwayatbeli', 'topup', 'bantuan', 'aboutus', 'akun', 'absen', 'idcard', 'ruangbaca', 'admin'];
+            const sections = ['beranda', 'trackermisi', 'analitik', 'riwayat', 'transaksi', 'ecomerce', 'affiliate', 'riwayatbeli', 'topup', 'bantuan', 'aboutus', 'akun', 'absen', 'laporankunjungan', 'idcard', 'ruangbaca', 'admin'];
             const target = sections.includes(pageId) ? pageId : 'beranda';
 
             // Protect Admin Page (izinkan role admin & ops)
@@ -3363,6 +3475,7 @@ lucide.createIcons();
             if (target === 'idcard' && window.renderIdCard) window.renderIdCard();
             if (target === 'karyadetail') renderKaryaDetail(karyaId);
             if (target === 'absen') window.startAbsenMedia(); else window.stopAbsenMedia();
+            if (target === 'laporankunjungan') window.startLapMedia(); else window.stopLapMedia();
 
             safeLucideIcons();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3478,6 +3591,7 @@ lucide.createIcons();
             const uid = window.currentUserProfile?.uid;
             setupKaryaListeners();
             setupAttendanceListeners();
+            setupVisitListeners();
 
             // Realtime QRIS Deposit (diunggah Admin -> tampil di halaman Deposit member & preview Admin)
             onSnapshot(doc(SETTINGS_COL, 'deposit_qris'), (snap) => {
@@ -3995,7 +4109,7 @@ lucide.createIcons();
         /* 5. ADMIN PANEL CORE LOGIC & EDIT / HAPUS MASTER                   */
         /* ----------------------------------------------------------------- */
         window.switchAdminTab = (tab) => {
-            const tabs = ['visitors', 'members', 'missions', 'trackers', 'analytics', 'transactions', 'products', 'ads', 'announcements', 'bantuan', 'qris', 'affproducts', 'afforders', 'tokotopup', 'karya', 'absensi', 'laporan'];
+            const tabs = ['visitors', 'members', 'missions', 'trackers', 'analytics', 'transactions', 'products', 'ads', 'announcements', 'bantuan', 'qris', 'affproducts', 'afforders', 'tokotopup', 'karya', 'absensi', 'laporan', 'kunjungan'];
             // Role ops tidak boleh membuka Daftar Member
             if (tab === 'members' && window.currentUserProfile && window.currentUserProfile.role === 'ops') tab = null;
 
@@ -4028,6 +4142,7 @@ lucide.createIcons();
                 if (typeof resetKaryaForm === 'function' && !document.getElementById('karya-edit-id').value && !document.getElementById('karya-title').value) resetKaryaForm();
             }
             if (tab === 'laporan' && typeof renderAdminReport === 'function') renderAdminReport();
+            if (tab === 'kunjungan' && typeof renderAdminVisits === 'function') renderAdminVisits();
             if (tab === 'absensi') {
                 const dEl = document.getElementById('admin-att-date');
                 if (dEl) dEl.dataset.init = '1';
@@ -6607,6 +6722,254 @@ lucide.createIcons();
             </tr>`).join('');
         }
 
+
+        /* --- Laporan Kunjungan Member (foto kamera + lokasi + jam, data masuk ke Admin) --- */
+        window.myVisits = {};
+        window.allVisits = {};
+        window.lapState = { stream: null, facing: 'environment', loc: null, locErr: '', watchId: null, photo: null, shotAt: null, shotLoc: null, sending: false };
+
+        function setupVisitListeners() {
+            const u = window.currentUserProfile;
+            if (!u || window.__visListening) return;
+            window.__visListening = true;
+            onSnapshot(query(VISIT_COL, where('userId', '==', u.uid)), (snap) => {
+                window.myVisits = {};
+                snap.forEach(d => { window.myVisits[d.id] = { id: d.id, ...d.data() }; });
+                renderVisitHistory();
+            }, (err) => console.error('Error laporan kunjungan saya:', err));
+            if (['admin', 'ops'].includes(u.role)) {
+                onSnapshot(VISIT_COL, (snap) => {
+                    window.allVisits = {};
+                    snap.forEach(d => { window.allVisits[d.id] = { id: d.id, ...d.data() }; });
+                    renderAdminVisits();
+                }, (err) => console.error('Error data laporan kunjungan:', err));
+            }
+        }
+
+        const lapNormWa = (raw) => {
+            let d = String(raw || '').replace(/\D/g, '');
+            if (d.startsWith('0')) d = '62' + d.slice(1);
+            else if (d.startsWith('8')) d = '62' + d;
+            return d;
+        };
+        const lapIsImg = (s) => typeof s === 'string' && s.startsWith('data:image/');
+
+        function renderLapLoc() {
+            const el = document.getElementById('lap-loc');
+            if (!el) return;
+            const s = window.lapState;
+            if (s.loc) {
+                el.innerHTML = `<span class="text-emerald-700 font-bold">Lokasi terdeteksi</span> · ${s.loc.lat.toFixed(5)}, ${s.loc.lng.toFixed(5)} (akurasi ±${s.loc.accuracy} m) · <a href="${absMaps(s.loc)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold hover:underline">Lihat peta</a>`;
+            } else {
+                el.innerHTML = `<span class="text-rose-600 font-bold">${kEsc(s.locErr || 'Mencari lokasi...')}</span>`;
+            }
+        }
+
+        function lapShowPreview(on) {
+            const v = document.getElementById('lap-video');
+            const p = document.getElementById('lap-preview');
+            const btn = document.getElementById('lap-btn-shot');
+            if (p) { p.classList.toggle('hidden', !on); if (on) p.src = window.lapState.photo; }
+            if (v) v.classList.toggle('hidden', !!on);
+            if (btn) btn.innerHTML = on
+                ? '<i data-lucide="rotate-ccw" class="w-4 h-4"></i> Foto Ulang'
+                : '<i data-lucide="camera" class="w-4 h-4"></i> Ambil Foto';
+            if (typeof safeLucideIcons === 'function') safeLucideIcons();
+        }
+
+        async function lapOpenStream() {
+            const s = window.lapState;
+            const msg = document.getElementById('lap-cam-msg');
+            const video = document.getElementById('lap-video');
+            if (s.stream) { s.stream.getTracks().forEach(t => t.stop()); s.stream = null; }
+            if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+                if (msg) { msg.classList.remove('hidden'); msg.textContent = 'Kamera hanya bisa dipakai lewat HTTPS dan browser yang mendukung.'; }
+                return;
+            }
+            try {
+                s.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: s.facing }, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
+                const mirror = s.stream.getVideoTracks()[0]?.getSettings?.().facingMode === 'user';
+                video.style.transform = mirror ? 'scaleX(-1)' : 'none';
+                video.srcObject = s.stream;
+                if (msg) msg.classList.add('hidden');
+            } catch (e) {
+                if (msg) { msg.classList.remove('hidden'); msg.textContent = 'Kamera tidak dapat diakses. Izinkan akses kamera di browser lalu buka ulang halaman ini.'; }
+            }
+        }
+
+        window.startLapMedia = async () => {
+            const s = window.lapState;
+            renderVisitHistory();
+            if (!s.watchId && navigator.geolocation) {
+                s.locErr = 'Mencari lokasi...';
+                s.watchId = navigator.geolocation.watchPosition((pos) => {
+                    s.loc = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: Math.round(pos.coords.accuracy), ts: Date.now() };
+                    s.locErr = '';
+                    renderLapLoc();
+                }, (err) => {
+                    s.locErr = err.code === 1 ? 'Izin lokasi ditolak. Aktifkan izin lokasi di browser untuk mengirim laporan.' : 'Lokasi tidak dapat dideteksi. Coba lagi.';
+                    renderLapLoc();
+                }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+            } else if (!navigator.geolocation) { s.locErr = 'Perangkat tidak mendukung lokasi.'; }
+            renderLapLoc();
+            lapShowPreview(!!s.photo);
+            if (!s.photo) await lapOpenStream();
+        };
+
+        window.stopLapMedia = () => {
+            const s = window.lapState;
+            if (s.stream) { s.stream.getTracks().forEach(t => t.stop()); s.stream = null; }
+            const v = document.getElementById('lap-video'); if (v) v.srcObject = null;
+            const msg = document.getElementById('lap-cam-msg'); if (msg) { msg.classList.remove('hidden'); msg.textContent = 'Meminta izin kamera...'; }
+            if (s.watchId != null && navigator.geolocation) { navigator.geolocation.clearWatch(s.watchId); s.watchId = null; }
+        };
+
+        window.lapFlipCamera = async () => {
+            const s = window.lapState;
+            if (s.photo) { window.showToast('Tekan "Foto Ulang" dulu untuk mengganti kamera.'); return; }
+            s.facing = s.facing === 'environment' ? 'user' : 'environment';
+            await lapOpenStream();
+        };
+
+        function lapFreshLoc() {
+            return new Promise((resolve, reject) => {
+                const s = window.lapState;
+                if (s.loc && Date.now() - s.loc.ts < 60000) { resolve(s.loc); return; }
+                if (!navigator.geolocation) { reject(new Error('Perangkat tidak mendukung lokasi.')); return; }
+                navigator.geolocation.getCurrentPosition(
+                    (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude, accuracy: Math.round(p.coords.accuracy), ts: Date.now() }),
+                    () => reject(new Error('Lokasi belum terdeteksi. Aktifkan izin lokasi lalu coba lagi.')),
+                    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+                );
+            });
+        }
+
+        window.lapTakePhoto = async () => {
+            const s = window.lapState;
+            // Sudah ada foto -> mode foto ulang
+            if (s.photo) {
+                s.photo = null; s.shotAt = null; s.shotLoc = null;
+                lapShowPreview(false);
+                await lapOpenStream();
+                return;
+            }
+            const v = document.getElementById('lap-video');
+            if (!s.stream || !v.videoWidth) { window.showToast('Kamera belum siap. Izinkan akses kamera lalu tunggu sebentar.'); return; }
+            try {
+                const loc = await lapFreshLoc();
+                const now = new Date();
+                const sc = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight));
+                const c = document.createElement('canvas');
+                c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc);
+                const ctx = c.getContext('2d');
+                ctx.drawImage(v, 0, 0, c.width, c.height);
+                ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, c.height - 40, c.width, 40);
+                ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif';
+                ctx.fillText(`LAPORAN KUNJUNGAN · ${now.toLocaleString('id-ID')}`, 8, c.height - 23);
+                ctx.font = '12px sans-serif';
+                ctx.fillText(`${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)} (±${loc.accuracy} m)`, 8, c.height - 8);
+                s.photo = c.toDataURL('image/jpeg', 0.65);
+                s.shotAt = now.toISOString();
+                s.shotLoc = { lat: loc.lat, lng: loc.lng, accuracy: loc.accuracy };
+                if (s.stream) { s.stream.getTracks().forEach(t => t.stop()); s.stream = null; }
+                lapShowPreview(true);
+            } catch (err) {
+                window.showToast(err.message || 'Gagal mengambil foto.');
+            }
+        };
+
+        window.submitVisitReport = async (e) => {
+            e.preventDefault();
+            const u = window.currentUserProfile;
+            const s = window.lapState;
+            if (!u || s.sending) return;
+            const val = (id) => (document.getElementById(id)?.value || '').trim();
+            const kunjungan = val('lap-kunjungan'), nama = val('lap-nama'), ket = val('lap-ket');
+            const wa = lapNormWa(val('lap-wa'));
+            if (!s.photo || !s.shotLoc) { window.showToast('Ambil foto dulu lewat kamera (lokasi & jam otomatis tercatat).'); return; }
+            if (!kunjungan || !nama || !ket) { window.showToast('Lengkapi kunjungan, nama yang ditemui, dan keterangan.'); return; }
+            if (!/^62\d{8,13}$/.test(wa)) { window.showToast('Nomor WhatsApp tidak valid. Contoh: 08123456789'); return; }
+            const btn = document.getElementById('lap-btn-send');
+            s.sending = true; if (btn) btn.disabled = true;
+            try {
+                await addDoc(VISIT_COL, {
+                    userId: u.uid, userNama: u.nama || '', email: u.email || '',
+                    kunjungan, namaDitemui: nama, whatsapp: wa, keterangan: ket,
+                    photo: s.photo, lat: s.shotLoc.lat, lng: s.shotLoc.lng, accuracy: s.shotLoc.accuracy,
+                    takenAt: s.shotAt, date: absDateKey(),
+                    createdAt: new Date().toISOString(), serverTime: serverTimestamp()
+                });
+                ['lap-kunjungan', 'lap-nama', 'lap-wa', 'lap-ket'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+                s.photo = null; s.shotAt = null; s.shotLoc = null;
+                lapShowPreview(false);
+                await lapOpenStream();
+                window.showToast('Laporan kunjungan terkirim ke Admin!');
+            } catch (err) {
+                console.error(err);
+                window.showToast('Gagal mengirim laporan: ' + (err.message || 'coba lagi'));
+            } finally { s.sending = false; if (btn) btn.disabled = false; }
+        };
+
+        function renderVisitHistory() {
+            const box = document.getElementById('lap-history');
+            if (!box) return;
+            const rows = Object.values(window.myVisits).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')).slice(0, 30);
+            if (!rows.length) { box.innerHTML = '<p class="p-4 text-center text-xs text-slate-400">Belum ada laporan kunjungan.</p>'; return; }
+            box.innerHTML = rows.map(r => `<div class="p-4 flex items-start gap-3 text-xs">
+                ${lapIsImg(r.photo) ? `<img src="${r.photo}" alt="Foto" class="w-14 h-14 rounded-lg object-cover border border-slate-200 shrink-0">` : ''}
+                <div class="min-w-0">
+                    <p class="font-extrabold text-slate-900 truncate">${kEsc(r.kunjungan)}</p>
+                    <p class="text-slate-600">Bertemu: ${kEsc(r.namaDitemui)} · ${kEsc(r.whatsapp)}</p>
+                    <p class="text-slate-400 text-[11px]">${kFmtDate(r.takenAt || r.createdAt)} · ${kFmtTime(r.takenAt || r.createdAt)}</p>
+                </div>
+            </div>`).join('');
+        }
+
+        window.viewVisitPhoto = (id) => {
+            const r = window.allVisits[id];
+            if (!r || !lapIsImg(r.photo)) return;
+            document.getElementById('photo-lightbox-img').src = r.photo;
+            document.getElementById('photo-lightbox-cap').textContent = `${r.userNama || r.email} · ${r.kunjungan} · ${kFmtDate(r.takenAt || r.createdAt)} ${kFmtTime(r.takenAt || r.createdAt)}`;
+            const lb = document.getElementById('photo-lightbox');
+            lb.classList.remove('hidden'); lb.classList.add('flex');
+        };
+        window.deleteVisit = async (id) => {
+            if (window.currentUserProfile?.role !== 'admin') { window.showToast('Hanya Admin yang dapat menghapus laporan.'); return; }
+            if (!confirm('Hapus laporan kunjungan ini?')) return;
+            try { await deleteDoc(doc(VISIT_COL, id)); window.showToast('Laporan kunjungan dihapus.'); }
+            catch (err) { window.showToast('Gagal menghapus: ' + err.message); }
+        };
+
+        function renderAdminVisits() {
+            const body = document.getElementById('admin-vis-body');
+            if (!body) return;
+            const dateF = document.getElementById('admin-vis-date')?.value || '';
+            const term = (document.getElementById('admin-vis-search')?.value || '').trim().toLowerCase();
+            let rows = Object.values(window.allVisits);
+            if (dateF) rows = rows.filter(r => r.date === dateF);
+            if (term) rows = rows.filter(r => [r.userNama, r.email, r.kunjungan, r.namaDitemui, r.whatsapp].join(' ').toLowerCase().includes(term));
+            rows.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+            const cnt = document.getElementById('admin-vis-count');
+            if (cnt) cnt.textContent = `(${rows.length} data)`;
+            if (!rows.length) { body.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada laporan kunjungan.</td></tr>'; return; }
+            const isAdmin = window.currentUserProfile?.role === 'admin';
+            body.innerHTML = rows.slice(0, 300).map(r => {
+                const t = r.takenAt || r.createdAt;
+                const map = absMaps(r);
+                return `<tr class="border-b border-slate-100 hover:bg-slate-50 text-xs align-top">
+                <td class="p-3 font-bold text-slate-900">${kEsc(r.userNama || '-')}<br><span class="font-normal text-slate-400 text-[11px]">${kEsc(r.email || '')}</span></td>
+                <td class="p-3 text-slate-700">${kFmtDate(t)}<br><span class="text-slate-400 text-[11px]">${kFmtTime(t)}</span></td>
+                <td class="p-3 font-bold text-slate-900">${kEsc(r.kunjungan)}</td>
+                <td class="p-3 text-slate-700">${kEsc(r.namaDitemui)}<br><a href="https://wa.me/${kEsc(r.whatsapp)}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold hover:underline">${kEsc(r.whatsapp)}</a></td>
+                <td class="p-3 text-slate-600 max-w-xs whitespace-pre-line">${kEsc(r.keterangan)}</td>
+                <td class="p-3"><div class="flex items-center gap-2">
+                    ${lapIsImg(r.photo) ? `<button type="button" onclick="viewVisitPhoto('${kEsc(r.id)}')" class="shrink-0"><img src="${r.photo}" alt="Foto" class="w-11 h-11 rounded-lg object-cover border border-slate-200"></button>` : ''}
+                    ${map ? `<a href="${map}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 font-bold hover:underline">Lokasi</a>` : ''}
+                </div></td>
+                <td class="p-3 text-center">${isAdmin ? `<button type="button" onclick="deleteVisit('${kEsc(r.id)}')" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">Hapus</button>` : '<span class="text-slate-300 text-[10px] font-bold uppercase">-</span>'}</td>
+            </tr>`;
+            }).join('');
+        }
 
         /* --- Teks lengkap karya bawaan (diambil dari feed blog sumber) --- */
         async function karyaFullHTML(k) {
