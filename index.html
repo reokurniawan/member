@@ -20,7 +20,7 @@
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- EmailJS (Untuk Notifikasi Email Otomatis Pusat Bantuan & Transaksi/Tugas) -->
+    <!-- EmailJS (Untuk Notifikasi Email Otomatis Pusat Bantuan & Transaksi/Laporan) -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <style>
@@ -108,10 +108,10 @@
         :root{
             --bg-img:url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrUiIvCS3ctgBQk8qjjsR-g-1GxRobvb7GsoGu6sLrQ8QMK3Sx5BwmU_aWu8sMt0R1yQx1Q64pdZiBNNtc5X4YN2xVpm6fSnFNRospeNFLEi08J2sWxvyQJioayCovZ5AaAtTB0X1Bg4MmyIN_JBTP7RlTaY3yqXmNp3B1FajJepGGzIqtXCxTFktwotNV/s1376/IMG_2446.jpeg');
             --bg-img-opacity:.10;
-            --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b400:#60a5fa;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;--b900:#172554;--ink:#0b1b3a;
-            --grad:linear-gradient(135deg,#2563eb,#1d4ed8 60%,#1e40af);
-            --grad-soft:linear-gradient(135deg,#3b82f6,#2563eb);
-            --hero:radial-gradient(520px 240px at 100% 0,rgba(96,165,250,.45),transparent 70%),radial-gradient(380px 200px at 0 100%,rgba(56,189,248,.22),transparent 70%),linear-gradient(135deg,#0f2a6b,#1e40af 70%,#2563eb);
+            --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b400:#60a5fa;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;--b900:#172554;--ink:#0f172a;
+            --grad:#2563eb;
+            --grad-soft:#2563eb;
+            --hero:radial-gradient(520px 240px at 100% 0,rgba(96,165,250,.45),transparent 70%),radial-gradient(380px 200px at 0 100%,rgba(56,189,248,.22),transparent 70%),linear-gradient(135deg,#2563eb,#1d4ed8);
             --ring:0 0 0 4px rgba(59,130,246,.22);
             --sh-sm:0 1px 2px rgba(15,42,107,.05),0 4px 14px -6px rgba(15,42,107,.12);
             --sh-md:0 2px 4px rgba(15,42,107,.04),0 18px 40px -22px rgba(30,64,175,.38);
@@ -129,8 +129,8 @@
         input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 
         /* Warna utama (menggantikan slate-900 / navy-emas) */
-        .bg-slate-900{background-color:var(--b700)!important;background-image:var(--grad)!important}
-        .hover\:bg-slate-800:hover{background-image:linear-gradient(135deg,#3b82f6,#1d4ed8)!important}
+        .bg-slate-900{background-color:#2563eb!important;background-image:none!important}
+        .hover\:bg-slate-800:hover{background-color:#1d4ed8!important;background-image:none!important}
         button.bg-slate-900,a.bg-slate-900{transition:transform .2s,box-shadow .2s,filter .2s}
         button.bg-slate-900:hover,a.bg-slate-900:hover{box-shadow:0 12px 26px -10px rgba(37,99,235,.75);transform:translateY(-1px)}
         button.bg-slate-900:active,a.bg-slate-900:active{transform:scale(.98)}
@@ -313,24 +313,211 @@
     <!-- SECTION 1: AUTENTIKASI (LOG IN & PENDAFTARAN)                     -->
     <!-- ================================================================= -->
     <div id="view-auth" class="landing w-full flex flex-col">
-        <header class="co-bar">
-            <div class="co-brand">
-                <span class="co-mark">Z</span>
-                <span class="co-brand-txt"><b>ZHEDVANOIS</b><small>Creative Agency</small></span>
-            </div>
-            <button type="button" onclick="openAuthModal('login')" class="co-login" aria-label="Masuk atau Daftar">
-                <i data-lucide="user" class="w-4 h-4"></i><span>Masuk / Daftar</span>
-            </button>
-        </header>
+        <iframe id="land-frame" title="Beranda ZHEDVANOIS.ID" style="width:100%;height:100vh;height:100dvh;border:0;display:block;background:#fff"></iframe>
+        <script type="text/plain" id="land-src"><!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZHEDVANOIS.ID — Creative Agency & ERP</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"><\/script>
+<script src="https://unpkg.com/lucide@latest"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"><\/script>
+<style>
+body{font-family:Inter,sans-serif;background:#fff;color:#0f172a}
+h1,h2,h3,.hd{font-family:'Plus Jakarta Sans',sans-serif}
+.fade{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 55%,transparent 100%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.btn{background:#2563EB;color:#fff;border-radius:.6rem;padding:.55rem 1rem;font-weight:600;font-size:.85rem}.btn:hover{background:#1d4ed8}
+.btn2{border:1px solid #cbd5e1;border-radius:.6rem;padding:.55rem 1rem;font-weight:600;font-size:.85rem;background:#fff}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1.1rem}
+th{text-align:left;font-size:.7rem;text-transform:uppercase;color:#64748b;padding:.5rem}td{padding:.5rem;border-top:1px solid #f1f5f9;font-size:.85rem}
+.bd{padding:.1rem .5rem;border-radius:9px;font-size:.7rem;font-weight:600}.g{background:#dcfce7;color:#166534}.y{background:#fef9c3;color:#854d0e}.r{background:#fee2e2;color:#991b1b}.b{background:#dbeafe;color:#1e40af}
+input,select{border:1px solid #cbd5e1;border-radius:.5rem;padding:.45rem .6rem;font-size:.85rem;width:100%}
+.nav.on{background:#2563EB;color:#fff}
+</style></head><body>
 
-        <div class="relative flex-1 min-h-0">
-            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6" style="color:#bcd2f5">
-                <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 mb-3" style="border-color:#60a5fa;border-top-color:transparent"></div>
-                <p class="text-xs font-semibold">Memuat pt.zhedvanois.id...</p>
-                <a href="https://pt.zhedvanois.id/" target="_blank" rel="noopener noreferrer" class="mt-2 text-[11px] underline" style="color:#bfdbfe">Tidak tampil? Buka di tab baru</a>
-            </div>
-            <iframe src="https://pt.zhedvanois.id/" title="ZHEDVANOIS" class="absolute inset-0 w-full h-full border-0 bg-white" loading="eager"></iframe>
-        </div>
+<!-- LANDING -->
+<div id="land">
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-100">
+ <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+  <a href="#" class="flex items-center gap-2"><img src="logo.png" alt="Logo" class="h-9 w-9 object-contain" onerror="this.style.display='none'"><span class="hd font-extrabold text-lg text-blue-600 tracking-tight">ZHEDVANOIS.ID</span></a>
+  <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-600"><a href="#beranda" class="hover:text-blue-600">Beranda</a><a href="#solusi" class="hover:text-blue-600">Solusi Bisnis</a><a href="#fitur" class="hover:text-blue-600">Fitur Sistem</a><a href="#sektor" class="hover:text-blue-600">Sektor Industri</a></nav>
+  <button class="btn inline-flex items-center gap-2" onclick="openLogin()" aria-label="Log in atau Daftar"><i data-lucide="log-in" class="w-4 h-4"></i><span>Log in / Daftar</span></button>
+ </div></header>
+
+<section id="beranda" class="max-w-6xl mx-auto px-4 pt-14 grid md:grid-cols-2 gap-8 items-center">
+ <div>
+  <span class="bd b">Creative Agency & ERP</span>
+  <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mt-4">Kendalikan Seluruh Operasional Bisnis Anda dalam <span class="text-blue-600">Satu Dasbor Real-Time.</span></h1>
+  <p class="text-slate-600 mt-4">PT ZHEDVANOIS CREATIVE AGENCY membangun website, branding digital, dan sistem ERP custom — dari kasir, stok, absensi, hingga penggajian — yang disesuaikan dengan cara kerja bisnis Anda.</p>
+  <div class="flex flex-wrap gap-3 mt-6"><button class="btn" onclick="openSel()">Coba Demo Interaktif</button><a class="btn2" target="_blank" href="https://wa.me/6285190802348?text=Halo%20PT%20Zhedvanois%20Creative%20Agency,%20saya%20tertarik%20konsultasi%20sistem%20ERP">Konsultasi via WhatsApp</a></div>
+ </div>
+ <img src="gambar1.png" alt="Tim berdiskusi" class="fade w-full" onerror="this.style.display='none'">
+</section>
+
+<section id="solusi" class="max-w-6xl mx-auto px-4 py-14">
+ <h2 class="text-2xl md:text-3xl font-extrabold text-center">Masalah yang Kami Selesaikan</h2>
+ <div class="grid md:grid-cols-2 gap-5 mt-8">
+  <div class="card border-red-100"><h3 class="font-bold text-red-600 mb-3">Cara Lama</h3><ul class="space-y-2 text-sm text-slate-600"><li>✗ Rekap Excel manual, rawan salah</li><li>✗ Stok fisik selisih dengan catatan</li><li>✗ Absensi titip, tidak bisa dilacak</li><li>✗ Laporan telat, keputusan terlambat</li></ul></div>
+  <div class="card border-blue-200 bg-blue-50/40"><h3 class="font-bold text-blue-600 mb-3">Sistem Terintegrasi ZHEDVANOIS</h3><ul class="space-y-2 text-sm text-slate-700"><li>✓ Transaksi otomatis masuk laporan</li><li>✓ Stok berkurang real-time saat penjualan</li><li>✓ Absensi berbasis lokasi GPS</li><li>✓ Dasbor owner kapan saja, dari HP</li></ul></div>
+ </div>
+ <div class="grid md:grid-cols-2 gap-6 mt-10 items-center">
+  <img src="gambar2.png" alt="Presentasi pengusaha" class="fade w-full" onerror="this.style.display='none'">
+  <div><h3 class="text-xl font-extrabold">Tentang PT ZHEDVANOIS CREATIVE AGENCY</h3><p class="text-slate-600 mt-3 text-sm">Kami adalah mitra digital untuk pemilik bisnis: Creative Agency (branding, website, konten) dan pengembangan ERP custom untuk F&B, retail, properti, manufaktur, serta jasa. Tujuan kami sederhana — bisnis Anda berjalan rapi, transparan, dan bisa dipantau dari mana saja.</p></div>
+ </div>
+</section>
+
+<section id="fitur" class="bg-slate-50 py-14"><div class="max-w-6xl mx-auto px-4">
+ <h2 class="text-2xl md:text-3xl font-extrabold text-center">Fitur Sistem</h2>
+ <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4 mt-8" id="feats"></div>
+ <div class="mt-10"><img src="gambar3.png" alt="Kesepakatan bisnis" class="fade w-full max-w-3xl mx-auto" onerror="this.style.display='none'"></div>
+</div></section>
+
+<section id="sektor" class="max-w-6xl mx-auto px-4 py-14">
+ <h2 class="text-2xl md:text-3xl font-extrabold text-center">Sektor Industri</h2>
+ <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mt-8" id="sectcards"></div>
+</section>
+
+<footer class="bg-slate-900 text-slate-300 py-10"><div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-6 text-sm">
+ <div><div class="flex items-center gap-2"><img src="logo.png" class="h-8 w-8 object-contain bg-white rounded" onerror="this.style.display='none'"><b class="hd text-white text-lg">ZHEDVANOIS.ID</b></div><p class="mt-3">PT ZHEDVANOIS CREATIVE AGENCY — Digital Agency, Custom ERP & Sistem Manajemen Operasional Bisnis.</p></div>
+ <div><p>WhatsApp: <a class="text-blue-400" href="https://wa.me/6285190802348">0851-9080-2348</a></p><p>Email: <a class="text-blue-400" href="mailto:cs@zhedvanois.id">cs@zhedvanois.id</a></p><p class="mt-4 text-slate-500">© 2026 PT ZHEDVANOIS CREATIVE AGENCY. Hak cipta dilindungi.</p></div>
+</div></footer>
+</div>
+
+<!-- SELECTOR -->
+<div id="sel" class="hidden fixed inset-0 z-50 bg-slate-900/60 overflow-auto p-4"><div class="bg-white rounded-2xl max-w-3xl mx-auto p-6 mt-8">
+ <div class="flex justify-between"><h2 class="text-xl font-extrabold">Pilih Sektor Bisnis</h2><button onclick="closeSel()" class="text-slate-400 text-xl">✕</button></div>
+ <div class="grid gap-3 mt-4" id="selList"></div></div></div>
+
+<!-- APP -->
+<div id="app" class="hidden fixed inset-0 z-40 bg-slate-50 flex">
+ <aside id="side" class="fixed md:static inset-y-0 left-0 w-60 bg-slate-900 text-slate-300 p-4 -translate-x-full md:translate-x-0 transition z-50 flex flex-col">
+  <div class="flex items-center gap-2 text-white mb-5"><img src="logo.png" class="h-7 w-7 object-contain bg-white rounded" onerror="this.style.display='none'"><b class="hd">ZHEDVANOIS.ID</b></div>
+  <nav id="menu" class="space-y-1 text-sm flex-1"></nav>
+  <button class="btn2 w-full mt-2 text-slate-800" onclick="goHome()">← Kembali ke Beranda</button>
+ </aside>
+ <div class="flex-1 flex flex-col min-w-0">
+  <div class="bg-white border-b px-3 py-2 flex flex-wrap items-center gap-2">
+   <button class="md:hidden btn2" onclick="side.classList.toggle('-translate-x-full')">☰</button>
+   <b id="secName" class="hd text-sm"></b>
+   <div class="ml-auto flex flex-wrap gap-2 items-center">
+    <div class="flex rounded-lg border overflow-hidden text-xs font-semibold"><button id="rOwner" onclick="setRole('owner')" class="px-3 py-2">Owner/Admin</button><button id="rStaff" onclick="setRole('staff')" class="px-3 py-2">Karyawan</button></div>
+    <button class="btn2" onclick="openSel()">Ganti Sektor</button><button class="btn2" onclick="resetDemo()">Reset Data Demo</button>
+   </div></div>
+  <main id="main" class="flex-1 overflow-auto p-4"></main>
+ </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="hidden fixed inset-0 z-[60] bg-slate-900/60 flex items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-md w-full p-6 max-h-[90vh] overflow-auto"><div id="mbody"></div><div class="flex gap-2 mt-4"><button class="btn2" onclick="modal.classList.add('hidden')">Tutup</button><button id="mprint" class="btn hidden" onclick="window.print()">Cetak</button></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),KEY='zhedvanois_demo_v1';
+const SECT={
+fb:{n:'F&B (Kafe, Restoran & Franchise)',d:'Food cost, resep/bahan baku otomatis berkurang saat kasir transaksi, jadwal shift barista/koki.',ic:'coffee',type:'pos',loc:'Cabang Soekarno-Hatta, Malang',base:3850000,
+ items:[['Kopi Susu Gula Aren','FB-001','Menu',60,'gelas',9000,22000,15],['Americano','FB-002','Menu',45,'gelas',6000,18000,15],['Nasi Ayam Geprek','FB-003','Menu',30,'porsi',12000,28000,10],['Croissant','FB-004','Menu',20,'pcs',8000,20000,8],['Biji Kopi Arabika','FB-101','Bahan',2,'kg',120000,0,4],['Susu UHT','FB-102','Bahan',18,'liter',18000,0,10]],alerts:['Stok Biji Kopi Arabika tersisa 2 kg','Susu UHT mendekati batas minimum']},
+rt:{n:'Retail, Distro & Minimarket',d:'Stok multi-cabang, barcode/SKU, low stock alert, utang-piutang supplier.',ic:'shopping-bag',type:'pos',loc:'Cabang Soekarno-Hatta, Malang',base:6200000,
+ items:[['Kaos Polos Premium','RT-001','Apparel',48,'pcs',45000,89000,12],['Hoodie Distro','RT-002','Apparel',9,'pcs',110000,199000,10],['Minyak Goreng 2L','RT-003','Sembako',70,'pcs',32000,38000,20],['Beras 5kg','RT-004','Sembako',4,'sak',62000,72000,10],['Snack Mix','RT-005','Snack',120,'pcs',3500,6000,30]],alerts:['Hoodie Distro menipis (9 pcs)','Beras 5kg hampir habis','Utang supplier Rp4.500.000 jatuh tempo besok']},
+pr:{n:'Properti, Kos Eksklusif & Kontrakan',d:'Status okupansi kamar, tagihan sewa otomatis, jadwal maintenance, komisi marketing.',ic:'building-2',type:'units',loc:'Kos Eksklusif, Malang',base:4500000,
+ items:[['AC Split Cadangan','PR-001','Fasilitas',3,'unit',2800000,0,1],['Lampu LED','PR-002','Perlengkapan',24,'pcs',25000,0,10],['Cat Tembok','PR-003','Perawatan',2,'kaleng',180000,0,3]],alerts:['Kamar B-04 jatuh tempo pembayaran hari ini','Jadwal servis AC lantai 2 besok'],
+ units:[['A-01','Terisi',1800000],['A-02','Tersedia',1800000],['A-03','Terisi',1800000],['B-04','Jatuh Tempo',2200000],['B-05','Terisi',2200000],['B-06','Perbaikan',2200000]]},
+mf:{n:'Konveksi, Manufaktur & Agribisnis',d:'Progres produksi (Work Order), kalkulasi HPP, upah borongan/harian.',ic:'factory',type:'board',loc:'Workshop Malang',base:7800000,
+ items:[['Kain Cotton Combed 30s','MF-001','Bahan',140,'meter',38000,0,50],['Benang Jahit','MF-002','Bahan',8,'cone',22000,0,10],['Kancing','MF-003','Aksesoris',500,'pcs',300,0,200],['Label Brand','MF-004','Aksesoris',1000,'pcs',450,0,300]],alerts:['Benang Jahit menipis (8 cone)','WO-1042 deadline 2 hari lagi'],
+ board:[['WO-1041 Kaos Komunitas 200pcs','CV Maju Jaya',5200000,'Proses'],['WO-1042 Seragam Kantor 80pcs','PT Sinar',6400000,'Quality Control'],['WO-1043 Jaket Angkatan 50pcs','SMAN 3',4100000,'Antrean'],['WO-1040 Kemeja Batik 40pcs','Ibu Rina',3200000,'Selesai']],stages:['Antrean','Proses','Quality Control','Selesai']},
+js:{n:'Jasa, Klinik & Agensi',d:'Manajemen proyek/klien, penjadwalan layanan, invoicing otomatis, komisi tim.',ic:'briefcase',type:'board',loc:'Kantor Malang',base:5400000,
+ items:[['Lisensi Software Desain','JS-001','Operasional',5,'lisensi',450000,0,2],['Paket Hosting Klien','JS-002','Layanan',12,'paket',350000,0,4],['Alat Tulis Kantor','JS-003','Operasional',3,'paket',90000,0,5]],alerts:['Invoice Klinik Sehat jatuh tempo 3 hari','Alat Tulis Kantor menipis'],
+ board:[['Website Company Profile','PT Berkah',8500000,'Proses'],['Branding & Logo','Kafe Senja',4000000,'Antrean'],['Social Media 1 Bulan','Klinik Sehat',3500000,'Quality Control'],['Landing Page Promo','Toko Aira',2500000,'Selesai']],stages:['Antrean','Proses','Quality Control','Selesai']}};
+const FEATS=[['layout-dashboard','Dasbor Eksekutif','KPI, grafik, dan smart alert real-time.'],['receipt','Kasir & Transaksi','Stok & omzet update otomatis.'],['package','Smart Inventory','SKU, restock, status stok.'],['users','HRIS & Payroll','Absensi GPS dan slip gaji otomatis.']];
+const STAFF=[['Rina Putri','Kasir/Staff Operasional',3200000,400000],['Dimas Pratama','Supervisor',4200000,600000],['Salsa Amelia','Admin',3500000,450000],['Bagas Wicaksono','Operator',3000000,350000]];
+const TASKS=['Buka & cek kondisi area kerja','Cek stok dan catat selisih','Update laporan penjualan/progres','Bersihkan area & tutup shift'];
+let S=null;
+function init(sec){const c=SECT[sec],t=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+ S={sec,role:'owner',tab:'dash',items:JSON.parse(JSON.stringify(c.items)),units:c.units?JSON.parse(JSON.stringify(c.units)):[],board:c.board?JSON.parse(JSON.stringify(c.board)):[],
+ cash:[{d:'Penjualan awal hari',t:'in',a:c.base},{d:'Bayar listrik',t:'out',a:c.base*.12},{d:'Biaya iklan',t:'out',a:c.base*.08}],
+ att:[{n:'Dimas Pratama',in:'07:52',loc:'-7.9666, 112.6326',st:'Hadir Tepat Waktu'},{n:'Salsa Amelia',in:'08:21',loc:'-7.9666, 112.6326',st:'Terlambat'},{n:'Bagas Wicaksono',in:'-',loc:'-',st:'Izin'}],
+ leaves:[],tasks:TASKS.map(x=>false),clocked:false,cart:{}};save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const j=localStorage.getItem(KEY);if(j){S=JSON.parse(j);return true}}catch(e){}return false}
+// landing
+$('feats').innerHTML=FEATS.map(f=>`<div class="card"><i data-lucide="${f[0]}" class="text-blue-600"></i><h3 class="font-bold mt-2">${f[1]}</h3><p class="text-sm text-slate-600 mt-1">${f[2]}</p></div>`).join('');
+$('sectcards').innerHTML=Object.entries(SECT).map(([k,c])=>`<div class="card hover:shadow-lg transition"><i data-lucide="${c.ic}" class="text-blue-600"></i><h3 class="font-bold mt-2 text-sm">${c.n}</h3><p class="text-xs text-slate-600 mt-1">${c.d}</p><button class="btn mt-3" onclick="start('${k}')">Lihat Simulasi Demo</button></div>`).join('');
+$('selList').innerHTML=Object.entries(SECT).map(([k,c])=>`<button onclick="start('${k}')" class="text-left card hover:border-blue-500 flex gap-3"><i data-lucide="${c.ic}" class="text-blue-600 shrink-0"></i><span><b class="text-sm">${c.n}</b><br><span class="text-xs text-slate-600">${c.d}</span></span></button>`).join('');
+function openSel(){$('sel').classList.remove('hidden');lucide.createIcons()}function closeSel(){$('sel').classList.add('hidden')}
+function openLogin(){try{parent.openAuthModal('login')}catch(e){}}
+function start(k){init(k);closeSel();$('land').classList.add('hidden');$('app').classList.remove('hidden');render()}
+function goHome(){$('app').classList.add('hidden');$('land').classList.remove('hidden');scrollTo(0,0)}
+function resetDemo(){if(confirm('Kembalikan data demo ke kondisi awal?')){const r=S.role;init(S.sec);S.role=r;render()}}
+function setRole(r){S.role=r;S.tab=r=='owner'?'dash':'absen';render()}
+const TABS={owner:[['dash','Dasbor','layout-dashboard'],['ops','Operasional','receipt'],['inv','Inventaris','package'],['hr','HRIS & Payroll','users'],['fin','Keuangan','wallet']],staff:[['absen','Absensi','clock'],['slip','Slip Gaji','banknote'],['cuti','Cuti/Izin/Lembur','calendar'],['laporan','Laporan & Shift','check-square']]};
+function go(t){S.tab=t;side.classList.add('-translate-x-full');render()}
+const sum=t=>S.cash.filter(c=>c.t==t).reduce((a,c)=>a+c.a,0);
+const stat=i=>i[3]<=0?['Habis','r']:i[3]<=i[7]?['Menipis','y']:['Aman','g'];
+const pay=(s,late)=>{const l=late?25000:0,ot=s[3]>0?150000:0;return{pokok:s[2],tun:s[3],ot,pot:l,thp:s[2]+s[3]+ot-l}};
+let ch=[];
+function render(){$('secName').textContent=SECT[S.sec].n;
+ $('rOwner').className='px-3 py-2 '+(S.role=='owner'?'bg-blue-600 text-white':'bg-white');$('rStaff').className='px-3 py-2 '+(S.role=='staff'?'bg-blue-600 text-white':'bg-white');
+ $('menu').innerHTML=TABS[S.role].map(t=>`<button onclick="go('${t[0]}')" class="nav w-full text-left px-3 py-2 rounded-lg flex gap-2 items-center hover:bg-slate-800 ${S.tab==t[0]?'on':''}"><i data-lucide="${t[2]}" class="w-4 h-4"></i>${t[1]}</button>`).join('');
+ ch.forEach(c=>c.destroy());ch=[];
+ $('main').innerHTML=({dash,ops,inv,hr,fin,absen,slip,cuti,laporan})[S.tab]();
+ if(S.tab=='dash')charts();lucide.createIcons();save()}
+const kpi=(l,v,c)=>`<div class="card"><p class="text-xs text-slate-500">${l}</p><p class="hd text-xl font-extrabold mt-1 ${c||''}">${v}</p></div>`;
+function dash(){const i=sum('in'),o=sum('out'),hadir=S.att.filter(a=>a.st.startsWith('Hadir')||a.st=='Terlambat').length,tot=S.att.length+(S.clocked?0:0);
+ const al=[...SECT[S.sec].alerts,...S.items.filter(x=>stat(x)[1]!='g').map(x=>`${x.name?x.name:x[0]} ${stat(x)[0].toLowerCase()} (${x[3]} ${x[4]})`)];
+ const pend=S.leaves.filter(l=>l.st=='Menunggu Persetujuan').length;
+ return `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${kpi('Omzet Hari Ini',rp(i))}${kpi('Laba Bersih Estimasi',rp(i-o),'text-green-600')}${kpi('Pengeluaran Operasional',rp(o),'text-red-600')}${kpi('Kehadiran Karyawan',Math.round(hadir/S.att.length*100)+'%')}</div>
+ <div class="grid lg:grid-cols-3 gap-3 mt-3"><div class="card lg:col-span-2"><b class="text-sm">Pendapatan vs Pengeluaran (7 Hari)</b><canvas id="c1" height="120"></canvas></div><div class="card"><b class="text-sm">${SECT[S.sec].type=='units'?'Okupansi Unit':'Komposisi Stok'}</b><canvas id="c2"></canvas></div></div>
+ <div class="card mt-3"><b class="text-sm">Smart Alerts</b>${pend?`<div class="bd y mt-2 inline-block">${pend} pengajuan karyawan menunggu persetujuan (lihat HRIS)</div>`:''}<ul class="mt-2 space-y-1 text-sm">${al.map(a=>`<li class="bd y !rounded-lg !block">⚠ ${a}</li>`).join('')}</ul></div>`}
+function charts(){const b=SECT[S.sec].base,m=[.8,.95,.7,1.1,1.05,.9],inc=[...m.map(x=>b*x),sum('in')],out=[...m.map(x=>b*x*.35),sum('out')];
+ ch.push(new Chart($('c1'),{type:'line',data:{labels:['H-6','H-5','H-4','H-3','H-2','H-1','Hari ini'],datasets:[{label:'Pendapatan',data:inc,borderColor:'#2563EB',tension:.3},{label:'Pengeluaran',data:out,borderColor:'#ef4444',tension:.3}]}}));
+ let lb,dt;if(SECT[S.sec].type=='units'){lb=['Terisi','Tersedia','Jatuh Tempo','Perbaikan'];dt=lb.map(l=>S.units.filter(u=>u[1]==l).length)}else{const cs={};S.items.forEach(i=>cs[i[2]]=(cs[i[2]]||0)+i[3]);lb=Object.keys(cs);dt=Object.values(cs)}
+ ch.push(new Chart($('c2'),{type:'doughnut',data:{labels:lb,datasets:[{data:dt,backgroundColor:['#2563EB','#60a5fa','#f59e0b','#ef4444','#10b981']}]}}))}
+function ops(){const c=SECT[S.sec];
+ if(c.type=='pos'){const sell=S.items.map((x,i)=>[x,i]).filter(([x])=>x[6]>0),tot=Object.entries(S.cart).reduce((a,[i,q])=>a+S.items[i][6]*q,0);
+  return `<div class="grid lg:grid-cols-3 gap-3"><div class="card lg:col-span-2"><b>Kasir (POS) Mini</b><div class="grid sm:grid-cols-2 gap-2 mt-3">${sell.map(([x,i])=>`<button onclick="addCart(${i})" class="card text-left hover:border-blue-500"><b class="text-sm">${x[0]}</b><br><span class="text-xs text-slate-500">${rp(x[6])} · stok ${x[3]}</span></button>`).join('')}</div></div>
+  <div class="card"><b>Keranjang</b><ul class="text-sm mt-2 space-y-1">${Object.entries(S.cart).map(([i,q])=>`<li class="flex justify-between"><span>${q}× ${S.items[i][0]}</span><span>${rp(S.items[i][6]*q)}</span></li>`).join('')||'<li class="text-slate-400">Kosong</li>'}</ul><p class="hd font-bold mt-3">Total: ${rp(tot)}</p><button class="btn w-full mt-2" onclick="checkout()">Buat Transaksi Baru</button></div></div>`}
+ if(c.type=='units'){const cl={Terisi:'b',Tersedia:'g','Jatuh Tempo':'y',Perbaikan:'r'};
+  return `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${S.units.map((u,i)=>`<div class="card"><div class="flex justify-between"><b>Kamar ${u[0]}</b><span class="bd ${cl[u[1]]}">${u[1]}</span></div><p class="text-sm text-slate-500 mt-1">${rp(u[2])}/bulan</p><div class="flex gap-2 mt-3 flex-wrap">${u[1]=='Jatuh Tempo'?`<button class="btn2" onclick="alert('Pengingat tagihan WhatsApp terkirim untuk kamar ${u[0]} (simulasi)')">Kirim Pengingat WA</button><button class="btn" onclick="payUnit(${i})">Konfirmasi Bayar</button>`:u[1]=='Tersedia'?`<button class="btn2" onclick="S.units[${i}][1]='Terisi';render()">Tandai Terisi</button>`:u[1]=='Perbaikan'?`<button class="btn2" onclick="S.units[${i}][1]='Tersedia';render()">Selesai Perbaikan</button>`:`<button class="btn2" onclick="S.units[${i}][1]='Jatuh Tempo';render()">Tagih Sewa</button>`}</div></div>`).join('')}</div>`}
+ return `<div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-3">${c.stages.map(st=>`<div class="bg-slate-100 rounded-xl p-2"><b class="text-xs uppercase text-slate-600">${st}</b>${S.board.map((o,i)=>o[3]==st?`<div class="card mt-2 !p-3"><b class="text-sm">${o[0]}</b><p class="text-xs text-slate-500">${o[1]} · ${rp(o[2])}</p><select class="mt-2" onchange="mv(${i},this.value)">${c.stages.map(s=>`<option ${s==st?'selected':''}>${s}</option>`).join('')}</select></div>`:'').join('')}</div>`).join('')}</div>`}
+function addCart(i){S.cart[i]=(S.cart[i]||0)+1;render()}
+function checkout(){const e=Object.entries(S.cart);if(!e.length)return alert('Keranjang kosong');let t=0;for(const[i,q]of e){if(S.items[i][3]<q)return alert('Stok '+S.items[i][0]+' tidak cukup');}
+ e.forEach(([i,q])=>{S.items[i][3]-=q;t+=S.items[i][6]*q});S.cash.push({d:'Penjualan kasir',t:'in',a:t});S.cart={};render();}
+function payUnit(i){S.units[i][1]='Terisi';S.cash.push({d:'Sewa kamar '+S.units[i][0],t:'in',a:S.units[i][2]});render()}
+function mv(i,s){S.board[i][3]=s;if(s=='Selesai')S.cash.push({d:'Pembayaran '+S.board[i][0],t:'in',a:S.board[i][2]});render()}
+function inv(){return `<div class="flex gap-2 mb-3"><button class="btn" onclick="restock()">+ Tambah Stok Masuk (Restock)</button><button class="btn2" onclick="newItem()">+ Tambah Item Baru</button></div><div class="card overflow-auto"><table class="w-full"><tr><th>SKU</th><th>Nama</th><th>Kategori</th><th>Stok</th><th>Satuan</th><th>Harga Beli</th><th>Status</th></tr>${S.items.map(i=>{const s=stat(i);return `<tr><td>${i[1]}</td><td>${i[0]}</td><td>${i[2]}</td><td><b>${i[3]}</b></td><td>${i[4]}</td><td>${rp(i[5])}</td><td><span class="bd ${s[1]}">${s[0]}</span></td></tr>`}).join('')}</table></div>`}
+function restock(){$('mbody').innerHTML=`<h3 class="font-bold mb-3">Restock Barang</h3><select id="ri">${S.items.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}</select><input id="rq" type="number" class="mt-2" placeholder="Jumlah masuk" value="10"><button class="btn mt-3" onclick="doRestock()">Simpan</button>`;$('mprint').classList.add('hidden');modal.classList.remove('hidden')}
+function doRestock(){const i=+$('ri').value,q=+$('rq').value;if(q>0){S.items[i][3]+=q;S.cash.push({d:'Restock '+S.items[i][0],t:'out',a:q*S.items[i][5]})}modal.classList.add('hidden');render()}
+function newItem(){$('mbody').innerHTML=`<h3 class="font-bold mb-3">Item Baru</h3><div class="grid gap-2"><input id="n1" placeholder="Nama item"><input id="n2" placeholder="Kategori"><input id="n3" type="number" placeholder="Stok awal"><input id="n4" placeholder="Satuan (pcs/kg)"><input id="n5" type="number" placeholder="Harga beli"><input id="n6" type="number" placeholder="Harga jual (0 jika bahan)"></div><button class="btn mt-3" onclick="doNew()">Simpan</button>`;$('mprint').classList.add('hidden');modal.classList.remove('hidden')}
+function doNew(){if(!$('n1').value)return;S.items.push([$('n1').value,'NEW-'+String(S.items.length+1).padStart(3,'0'),$('n2').value||'Umum',+$('n3').value||0,$('n4').value||'pcs',+$('n5').value||0,+$('n6').value||0,5]);modal.classList.add('hidden');render()}
+function hr(){const late=n=>S.att.some(a=>a.n==n&&a.st=='Terlambat');const rows=STAFF.map((s,i)=>({s,p:pay(s,late(s[0]))}));
+ const pend=S.leaves.filter(l=>l.st=='Menunggu Persetujuan');
+ return `${pend.length?`<div class="card border-yellow-300 mb-3"><b class="text-sm">Panel Persetujuan Owner</b>${pend.map(l=>`<div class="flex flex-wrap justify-between items-center gap-2 mt-2 text-sm"><span>${l.n} — ${l.type}: ${l.note} (${l.date})</span><span class="flex gap-2"><button class="btn" onclick="appr('${l.id}','Disetujui')">Approve</button><button class="btn2" onclick="appr('${l.id}','Ditolak')">Reject</button></span></div>`).join('')}</div>`:''}
+ <div class="card overflow-auto"><b class="text-sm">Rekap Absensi Hari Ini</b><table class="w-full"><tr><th>Nama</th><th>Jam Masuk</th><th>Lokasi GPS</th><th>Status</th></tr>${S.att.map(a=>`<tr><td>${a.n}</td><td>${a.in}</td><td>${a.loc}</td><td><span class="bd ${a.st=='Terlambat'?'y':a.st=='Izin'?'b':'g'}">${a.st}</span></td></tr>`).join('')}</table></div>
+ <div class="card overflow-auto mt-3"><div class="flex justify-between items-center"><b class="text-sm">Payroll Otomatis</b><button class="btn" onclick="payAll()">Bayar Gaji Semua</button></div><table class="w-full"><tr><th>Nama</th><th>Pokok</th><th>Tunjangan</th><th>Lembur</th><th>Potongan</th><th>Take Home Pay</th><th></th></tr>${rows.map((r,i)=>`<tr><td>${r.s[0]}</td><td>${rp(r.p.pokok)}</td><td>${rp(r.p.tun)}</td><td>${rp(r.p.ot)}</td><td class="text-red-600">-${rp(r.p.pot)}</td><td><b>${rp(r.p.thp)}</b></td><td><button class="btn2" onclick="slipModal(${i})">Lihat Detail Slip Gaji</button></td></tr>`).join('')}</table></div>`}
+function appr(id,s){S.leaves.find(l=>l.id==id).st=s;render()}
+function payAll(){const t=STAFF.reduce((a,s)=>a+pay(s,S.att.some(x=>x.n==s[0]&&x.st=='Terlambat')).thp,0);S.cash.push({d:'Pembayaran gaji karyawan',t:'out',a:t});render()}
+function slipModal(i){const s=STAFF[i],p=pay(s,S.att.some(a=>a.n==s[0]&&a.st=='Terlambat'));
+ $('mbody').innerHTML=`<div class="text-center"><b class="hd text-blue-600">ZHEDVANOIS.ID</b><p class="text-xs text-slate-500">Slip Gaji — ${new Date().toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</p></div><p class="mt-3 text-sm"><b>${s[0]}</b><br>${s[1]}</p><table class="w-full mt-2"><tr><td>Gaji Pokok</td><td class="text-right">${rp(p.pokok)}</td></tr><tr><td>Tunjangan</td><td class="text-right">${rp(p.tun)}</td></tr><tr><td>Lembur</td><td class="text-right">${rp(p.ot)}</td></tr><tr><td>Potongan Keterlambatan</td><td class="text-right text-red-600">-${rp(p.pot)}</td></tr><tr><td><b>Take Home Pay</b></td><td class="text-right"><b>${rp(p.thp)}</b></td></tr></table>`;$('mprint').classList.remove('hidden');modal.classList.remove('hidden')}
+function fin(){const i=sum('in'),o=sum('out');return `<div class="grid grid-cols-3 gap-3">${kpi('Kas Masuk',rp(i),'text-green-600')}${kpi('Kas Keluar',rp(o),'text-red-600')}${kpi('Saldo Kas Bersih',rp(i-o))}</div>
+ <div class="card mt-3"><b class="text-sm">+ Catat Pengeluaran Operasional</b><div class="grid sm:grid-cols-3 gap-2 mt-2"><input id="ed" placeholder="Misal: Bayar listrik"><input id="ea" type="number" placeholder="Nominal (Rp)"><button class="btn" onclick="addExp()">Catat</button></div></div>
+ <div class="card overflow-auto mt-3"><b class="text-sm">Buku Kas</b><table class="w-full"><tr><th>Keterangan</th><th>Jenis</th><th>Nominal</th></tr>${[...S.cash].reverse().map(c=>`<tr><td>${c.d}</td><td><span class="bd ${c.t=='in'?'g':'r'}">${c.t=='in'?'Masuk':'Keluar'}</span></td><td>${rp(c.a)}</td></tr>`).join('')}</table></div>`}
+function addExp(){const a=+$('ea').value;if(!a||!$('ed').value)return;S.cash.push({d:$('ed').value,t:'out',a});render()}
+// staff
+let tick;
+function absen(){clearInterval(tick);tick=setInterval(()=>{const e=$('clk');if(e)e.textContent=new Date().toLocaleTimeString('id-ID');else clearInterval(tick)},1000);
+ return `<div class="card text-center max-w-md mx-auto"><p class="text-sm text-slate-500">Halo, ${STAFF[0][0]}</p><p id="clk" class="hd text-4xl font-extrabold my-3">${new Date().toLocaleTimeString('id-ID')}</p>
+ <p class="text-sm">📍 ${SECT[S.sec].loc}<br><span class="text-xs text-slate-500">Koordinat -7.9666, 112.6326 · Lokasi sesuai ✓</span></p>
+ <button class="btn w-full !py-4 mt-4 ${S.clocked?'opacity-50':''}" onclick="clockIn()">ABSEN MASUK SEKARANG</button><button class="btn2 w-full !py-4 mt-2" onclick="clockOut()">ABSEN PULANG</button><p class="text-sm mt-3">${S.clocked?'Status: '+S.clocked:'Belum absen hari ini'}</p></div>`}
+function clockIn(){if(S.clocked)return;const n=new Date(),t=n.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace('.',':'),late=n.getHours()>8||(n.getHours()==8&&n.getMinutes()>15);S.clocked=late?'Masuk '+t+' (Terlambat)':'Masuk '+t+' (Tepat Waktu)';S.att.unshift({n:STAFF[0][0],in:t,loc:'-7.9666, 112.6326',st:late?'Terlambat':'Hadir Tepat Waktu'});render()}
+function clockOut(){if(!S.clocked)return alert('Anda belum absen masuk');S.clocked+=' · Pulang '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});render()}
+function slip(){const p=pay(STAFF[0],S.att.some(a=>a.n==STAFF[0][0]&&a.st=='Terlambat'));return `<div class="card max-w-md mx-auto"><b class="hd">Slip Gaji Saya</b><table class="w-full mt-2"><tr><td>Gaji Pokok</td><td class="text-right">${rp(p.pokok)}</td></tr><tr><td>Tunjangan & Komisi</td><td class="text-right">${rp(p.tun)}</td></tr><tr><td>Lembur</td><td class="text-right">${rp(p.ot)}</td></tr><tr><td>Potongan Keterlambatan</td><td class="text-right text-red-600">-${rp(p.pot)}</td></tr><tr><td><b>Take Home Pay</b></td><td class="text-right"><b>${rp(p.thp)}</b></td></tr></table><button class="btn mt-3" onclick="slipModal(0)">Lihat Slip Digital</button></div>
+ <div class="card max-w-md mx-auto mt-3"><b class="text-sm">Riwayat Penghasilan</b><table class="w-full">${['Oktober','September','Agustus'].map((m,i)=>`<tr><td>${m}</td><td class="text-right">${rp(p.thp-(i*50000))}</td></tr>`).join('')}</table></div>`}
+function cuti(){return `<div class="card max-w-md mx-auto"><b>Ajukan Cuti / Izin / Lembur</b><div class="grid gap-2 mt-3"><select id="lt"><option>Cuti</option><option>Izin Sakit</option><option>Klaim Lembur</option></select><input id="ld" type="date"><input id="ln" placeholder="Keterangan"><button class="btn" onclick="sendLeave()">Kirim Pengajuan</button></div></div>
+ <div class="card max-w-md mx-auto mt-3"><b class="text-sm">Riwayat Pengajuan</b>${S.leaves.map(l=>`<p class="text-sm mt-2">${l.type} — ${l.date||'-'} <span class="bd ${l.st=='Disetujui'?'g':l.st=='Ditolak'?'r':'y'}">${l.st}</span></p>`).join('')||'<p class="text-sm text-slate-400 mt-2">Belum ada pengajuan</p>'}</div>`}
+function sendLeave(){S.leaves.push({id:'L'+Date.now(),n:STAFF[0][0],type:$('lt').value,date:$('ld').value||'hari ini',note:$('ln').value||'-',st:'Menunggu Persetujuan'});render()}
+function laporan(){return `<div class="card max-w-md mx-auto"><b>Jadwal Shift Hari Ini</b><p class="text-sm text-slate-600 mt-1">Shift Pagi · 08:00 – 16:00 · ${SECT[S.sec].loc}</p><b class="block mt-4 text-sm">Checklist SOP Harian</b>${TASKS.map((t,i)=>`<label class="flex gap-2 items-center mt-2 text-sm"><input type="checkbox" class="!w-4" ${S.tasks[i]?'checked':''} onchange="S.tasks[${i}]=this.checked;save()">${t}</label>`).join('')}<p class="text-xs text-slate-500 mt-3">Progres otomatis terlihat oleh Owner.</p></div>`}
+if(load()){}
+lucide.createIcons();
+<\/script></body></html>
+</script>
+        <script>(function(){var f=document.getElementById("land-frame"),t=document.getElementById("land-src");f.srcdoc=t.textContent.split("<\\/script>").join("</"+"script>");})();</script>
 
         <!-- Modal Masuk / Daftar (muncul saat ikon user diklik) -->
         <div id="auth-modal" class="hidden fixed inset-0 z-[60] items-start justify-center p-4 overflow-y-auto auth-backdrop" onclick="if(event.target===this)closeAuthModal()">
@@ -576,12 +763,12 @@
                     </a>
 
 
-                    <!-- GRUP 1: Beranda & Tugas -->
+                    <!-- GRUP 1: Beranda & Laporan -->
                     <div class="rounded-xl overflow-hidden">
                         <button type="button" onclick="toggleSubmenu('grp-beranda')" id="submenu-toggle-grp-beranda" class="w-full flex items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 rounded-xl transition">
                             <span class="flex items-center gap-3">
                                 <i data-lucide="home" class="w-5 h-5 text-slate-900"></i>
-                                <span>Beranda & Tugas</span>
+                                <span>Beranda & Laporan</span>
                             </span>
                             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 rotate-180" id="chevron-grp-beranda"></i>
                         </button>
@@ -592,7 +779,7 @@
                             </a>
                             <a href="#trackermisi" onclick="showAppSection('trackermisi'); toggleMenu()" id="nav-link-trackermisi" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition">
                                 <i data-lucide="list-checks" class="w-4 h-4 text-slate-500"></i>
-                                <span>Tracker Tugas</span>
+                                <span>Tracker Laporan</span>
                             </a>
                             <a href="#absen" onclick="showAppSection('absen'); toggleMenu()" id="nav-link-absen" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition">
                                 <i data-lucide="camera" class="w-4 h-4 text-slate-500"></i>
@@ -692,7 +879,7 @@
         <main class="flex-grow w-full">
             
             <!-- ========================================================= -->
-            <!-- SUB-HALAMAN 1: BERANDA MEMBER & TUGAS                      -->
+            <!-- SUB-HALAMAN 1: BERANDA MEMBER & LAPORAN                      -->
             <!-- ========================================================= -->
             <section id="sec-beranda" class="max-w-5xl mx-auto px-4 py-8 w-full space-y-6">
                 <!-- Status Loading -->
@@ -769,7 +956,7 @@
                     <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
                         <button type="button" onclick="showAppSection('trackermisi')" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col items-center gap-2 hover:border-slate-900 transition active:scale-95">
                             <span class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center"><i data-lucide="list-checks" class="w-5 h-5"></i></span>
-                            <span class="text-[11px] font-extrabold text-slate-800 text-center leading-tight">Tugas</span>
+                            <span class="text-[11px] font-extrabold text-slate-800 text-center leading-tight">Laporan</span>
                         </button>
                         <button type="button" onclick="showAppSection('absen')" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col items-center gap-2 hover:border-slate-900 transition active:scale-95">
                             <span class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center"><i data-lucide="camera" class="w-5 h-5"></i></span>
@@ -797,19 +984,19 @@
                         </button>
                     </div>
 
-                    <!-- DAFTAR TUGAS HARI INI (TAMPILAN MODEL KARTU) -->
+                    <!-- DAFTAR LAPORAN HARI INI (TAMPILAN MODEL KARTU) -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                         <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                             <div class="flex items-center gap-2">
                                 <i data-lucide="target" class="w-5 h-5 text-slate-700"></i>
-                                <h3 class="font-extrabold text-slate-900 text-base">Tugas Berhadiah Saldo</h3>
+                                <h3 class="font-extrabold text-slate-900 text-base">Insentif</h3>
                             </div>
                             <span class="text-xs bg-slate-900 text-white font-bold px-3 py-1 rounded-full">Selesaikan & Klaim</span>
                         </div>
 
                         <div class="p-6">
                             <div id="member-missions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                <p class="text-xs text-slate-400 text-center py-6 col-span-2">Memuat daftar tugas aktif...</p>
+                                <p class="text-xs text-slate-400 text-center py-6 col-span-2">Memuat daftar laporan aktif...</p>
                             </div>
                         </div>
                     </div>
@@ -980,37 +1167,37 @@
 
 
             <!-- ========================================================= -->
-            <!-- SUB-HALAMAN MEMBER: TRACKER STATUS TUGAS                   -->
+            <!-- SUB-HALAMAN MEMBER: TRACKER STATUS LAPORAN                   -->
             <!-- ========================================================= -->
             <section id="sec-trackermisi" class="hidden max-w-5xl mx-auto px-4 py-8 w-full space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                     <div>
-                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-100 text-amber-900">Aktivitas Tugas</span>
-                        <h2 class="text-2xl font-black text-slate-900 mt-1">Tracker Status Tugas Saya</h2>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-100 text-amber-900">Aktivitas Laporan</span>
+                        <h2 class="text-2xl font-black text-slate-900 mt-1">Tracker Status Laporan Saya</h2>
                         <p class="text-xs text-slate-500 mt-0.5">Pantau status pengerjaan, persetujuan klaim video konten, dan feedback dari Admin.</p>
                     </div>
                     <button onclick="showAppSection('beranda')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 self-start sm:self-auto">
                         <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                        <span>Kerjakan Tugas Baru</span>
+                        <span>Kerjakan Laporan Baru</span>
                     </button>
                 </div>
 
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden p-6">
                     <div id="user-mision-tracker-list" class="space-y-4">
-                        <p class="text-xs text-slate-400 text-center py-8">Memuat tracker tugas...</p>
+                        <p class="text-xs text-slate-400 text-center py-8">Memuat tracker laporan...</p>
                     </div>
                 </div>
             </section>
 
             <!-- ========================================================= -->
-            <!-- SUB-HALAMAN MEMBER: ANALITIK VIDEO TUGAS                   -->
+            <!-- SUB-HALAMAN MEMBER: ANALITIK VIDEO LAPORAN                   -->
             <!-- ========================================================= -->
             <section id="sec-analitik" class="hidden max-w-5xl mx-auto px-4 py-8 w-full space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                     <div>
                         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-violet-100 text-violet-900">Performa Konten</span>
-                        <h2 class="text-2xl font-black text-slate-900 mt-1">Analitik Video Tugas Saya</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Rekap Like, View, Komentar, dan Share dari setiap video tugas yang Anda kirimkan. Data diperbarui oleh Admin.</p>
+                        <h2 class="text-2xl font-black text-slate-900 mt-1">Analitik Video Laporan Saya</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Rekap Like, View, Komentar, dan Share dari setiap video laporan yang Anda kirimkan. Data diperbarui oleh Admin.</p>
                     </div>
                 </div>
 
@@ -1259,7 +1446,7 @@
                                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Kategori Keluhan</label>
                                 <select id="complaint-category" required class="w-full text-xs font-medium px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-slate-900 bg-slate-50 transition">
                                     <option value="Transaksi (Deposit/Withdraw)">Transaksi (Deposit / Withdraw)</option>
-                                    <option value="Tugas & Klaim Video">Tugas & Klaim Video</option>
+                                    <option value="Laporan & Klaim Video">Laporan & Klaim Video</option>
                                     <option value="Akun & Data Member">Akun & Data Member</option>
                                     <option value="Produk Store">Produk Store</option>
                                     <option value="Lainnya">Lainnya</option>
@@ -1437,7 +1624,7 @@
                     <div>
                         <span class="px-3 py-1 bg-amber-400 text-slate-950 font-black text-[10px] rounded-full uppercase tracking-wider">Akses Terotorisasi</span>
                         <h2 class="text-2xl font-black mt-2">Pusat Kendali Admin ZHEDVANOIS</h2>
-                        <p class="text-xs text-slate-400 mt-1">Kelola data member lengkap, verifikasi transaksi, setujui klaim video tugas, serta edit & hapus riwayat/tracker secara langsung.</p>
+                        <p class="text-xs text-slate-400 mt-1">Kelola data member lengkap, verifikasi transaksi, setujui klaim video laporan, serta edit & hapus riwayat/tracker secara langsung.</p>
                     </div>
                 </div>
 
@@ -1466,8 +1653,8 @@
                             <i data-lucide="target" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">Kelola Tugas Baru</h3>
-                            <p class="text-[11px] text-slate-500 mt-1 leading-snug">Buat & atur tugas untuk member</p>
+                            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">Kelola Laporan Baru</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-snug">Buat & atur laporan untuk member</p>
                         </div>
                     </button>
                     <button type="button" id="admin-tab-btn-trackers" onclick="switchAdminTab('trackers')" class="admin-card group relative text-left bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col gap-3 transition">
@@ -1475,8 +1662,8 @@
                             <i data-lucide="clipboard-check" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">Tracker Tugas Member</h3>
-                            <p class="text-[11px] text-slate-500 mt-1 leading-snug">Verifikasi klaim tugas member</p>
+                            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">Tracker Laporan Member</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-snug">Verifikasi klaim laporan member</p>
                         </div>
                     </button>
                     <button type="button" id="admin-tab-btn-analytics" onclick="switchAdminTab('analytics')" class="admin-card group relative text-left bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col gap-3 transition">
@@ -1696,19 +1883,19 @@
                     </div>
                 </div>
 
-                <!-- ADMIN SUB-TAB 2: KELOLA TUGAS BARU -->
+                <!-- ADMIN SUB-TAB 2: KELOLA LAPORAN BARU -->
                 <div id="admin-subtab-missions" class="hidden space-y-6">
-                    <!-- Form Buat Tugas Baru -->
+                    <!-- Form Buat Laporan Baru -->
                     <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                        <h3 class="font-extrabold text-slate-900 text-base mb-4">+ Terbitkan Tugas Video Baru</h3>
+                        <h3 class="font-extrabold text-slate-900 text-base mb-4">+ Terbitkan Laporan Video Baru</h3>
                         <form onsubmit="handleAdminCreateMission(event)" class="space-y-4 max-w-2xl">
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Judul Tugas</label>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Judul Laporan</label>
                                 <input type="text" id="mission-title" required placeholder="Contoh: Tonton Video Tutorial & Buat Review Konten" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Tugas & Instruksi</label>
-                                <textarea id="mission-desc" required placeholder="Jelaskan detail pengerjaan tugas dan instruksi pembuatan video konten..." rows="3" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"></textarea>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Laporan & Instruksi</label>
+                                <textarea id="mission-desc" required placeholder="Jelaskan detail pengerjaan laporan dan instruksi pembuatan video konten..." rows="3" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"></textarea>
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
@@ -1723,12 +1910,12 @@
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">URL / Link Video YouTube (Penyemat Kotak Video)</label>
                                 <input type="text" id="mission-youtube" placeholder="Contoh: https://www.youtube.com/watch?v=dQw4w9WgXcQ atau ID Video" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
-                                <p class="text-[10px] text-slate-400 mt-1">*Video ini akan ditampilkan dalam bentuk kotak player pada modal detail tugas member.</p>
+                                <p class="text-[10px] text-slate-400 mt-1">*Video ini akan ditampilkan dalam bentuk kotak player pada modal detail laporan member.</p>
                             </div>
 
-                            <!-- Fitur Bagikan Tugas: Semua Member / Member Terpilih -->
+                            <!-- Fitur Bagikan Laporan: Semua Member / Member Terpilih -->
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-2">Target Penerima Tugas</label>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">Target Penerima Laporan</label>
                                 <div class="flex flex-wrap gap-4 mb-3">
                                     <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
                                         <input type="radio" name="mission-visibility" value="all" checked onchange="toggleMissionTargetSelector()" class="accent-slate-900 w-3.5 h-3.5">
@@ -1754,31 +1941,31 @@
                             </div>
 
                             <button type="submit" class="bg-slate-900 text-white font-bold px-5 py-2.5 rounded-xl text-xs hover:bg-slate-800 transition">
-                                Terbitkan Tugas
+                                Terbitkan Laporan
                             </button>
                         </form>
                     </div>
 
-                    <!-- List Tugas Terbit -->
+                    <!-- List Laporan Terbit -->
                     <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                        <h3 class="font-extrabold text-slate-900 text-base mb-4">Daftar Tugas Diterbitkan</h3>
+                        <h3 class="font-extrabold text-slate-900 text-base mb-4">Daftar Laporan Diterbitkan</h3>
                         <div id="admin-missions-list" class="space-y-3">
-                            <p class="text-xs text-slate-400">Memuat tugas...</p>
+                            <p class="text-xs text-slate-400">Memuat laporan...</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- ADMIN SUB-TAB 3: TRACKER TUGAS MEMBER MASTER -->
+                <!-- ADMIN SUB-TAB 3: TRACKER LAPORAN MEMBER MASTER -->
                 <div id="admin-subtab-trackers" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                         <div>
-                            <h3 class="font-extrabold text-slate-900 text-base">Tracker Pengerjaan Tugas Seluruh Member</h3>
+                            <h3 class="font-extrabold text-slate-900 text-base">Tracker Pengerjaan Laporan Seluruh Member</h3>
                             <p class="text-xs text-slate-500">Verifikasi, edit detail link video konten, ubah status, atau hapus tracker klaim member.</p>
                         </div>
                     </div>
 
                     <div id="admin-trackers-list" class="space-y-3">
-                        <p class="text-xs text-slate-400">Memuat data tracker tugas...</p>
+                        <p class="text-xs text-slate-400">Memuat data tracker laporan...</p>
                     </div>
                 </div>
 
@@ -1787,8 +1974,8 @@
                     <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
                             <div>
-                                <h3 class="font-extrabold text-slate-900 text-base">Analitik Video Tugas Seluruh Member</h3>
-                                <p class="text-xs text-slate-500">Rekap Like, View, Komentar & Share dari seluruh link video tugas yang dikirim member. Isi/perbarui angka lewat tombol "Edit" pada Tracker Tugas Member.</p>
+                                <h3 class="font-extrabold text-slate-900 text-base">Analitik Video Laporan Seluruh Member</h3>
+                                <p class="text-xs text-slate-500">Rekap Like, View, Komentar & Share dari seluruh link video laporan yang dikirim member. Isi/perbarui angka lewat tombol "Edit" pada Tracker Laporan Member.</p>
                             </div>
                         </div>
 
@@ -1851,7 +2038,7 @@
                                 <thead>
                                     <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200">
                                         <th class="p-3">Member</th>
-                                        <th class="p-3">Tugas</th>
+                                        <th class="p-3">Laporan</th>
                                         <th class="p-3">Link Video</th>
                                         <th class="p-3 text-center">Like</th>
                                         <th class="p-3 text-center">View</th>
@@ -2395,7 +2582,7 @@
         </div>
     </div>
 
-    <!-- Modal Edit Tracker Tugas Member (Admin) -->
+    <!-- Modal Edit Tracker Laporan Member (Admin) -->
     <!-- Lightbox Foto Absen (Admin) -->
     <div id="photo-lightbox" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" onclick="closePhotoLightbox()">
         <div class="max-w-md w-full" onclick="event.stopPropagation()">
@@ -2407,7 +2594,7 @@
     <div id="edit-tracker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
         <div class="bg-white rounded-2xl p-6 max-w-md w-full border border-slate-200 shadow-2xl my-8">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-                <h3 class="font-extrabold text-slate-900 text-base">Edit Tracker Tugas Member</h3>
+                <h3 class="font-extrabold text-slate-900 text-base">Edit Tracker Laporan Member</h3>
                 <button type="button" onclick="closeEditTrackerModal()" class="text-slate-400 hover:text-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form onsubmit="saveTrackerEdit(event)" class="space-y-3 text-xs">
@@ -2416,7 +2603,7 @@
                     <input type="text" id="edit-tracker-user" readonly class="w-full p-2.5 bg-slate-100 border rounded-xl font-medium text-slate-500">
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Judul Tugas</label>
+                    <label class="block font-bold text-slate-700 mb-1">Judul Laporan</label>
                     <input type="text" id="edit-tracker-title" readonly class="w-full p-2.5 bg-slate-100 border rounded-xl font-medium text-slate-500">
                 </div>
                 <div>
@@ -2516,7 +2703,7 @@
         </div>
     </div>
 
-    <!-- Modal Detail Tugas & Pemutar Video YouTube -->
+    <!-- Modal Detail Laporan & Pemutar Video YouTube -->
     <div id="mission-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
         <div class="bg-white rounded-2xl p-6 max-w-xl w-full border border-slate-200 shadow-2xl my-8 relative">
             <button onclick="closeMissionDetailModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 p-1.5 rounded-full hover:bg-slate-100 transition">
@@ -2525,7 +2712,7 @@
 
             <div class="flex items-center gap-2 mb-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 flex items-center gap-1">
-                    <i data-lucide="youtube" class="w-3 h-3 text-red-600"></i> Tugas Video Konten
+                    <i data-lucide="youtube" class="w-3 h-3 text-red-600"></i> Laporan Video Konten
                 </span>
                 <span id="detail-mission-reward" class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">+Rp 0</span>
             </div>
@@ -2536,14 +2723,14 @@
             <div id="detail-mission-video-container" class="mb-4"></div>
 
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 mb-4 text-xs leading-relaxed">
-                <p class="font-bold text-slate-800 mb-1">Instruksi & Deskripsi Tugas:</p>
+                <p class="font-bold text-slate-800 mb-1">Instruksi & Deskripsi Laporan:</p>
                 <div id="detail-mission-desc" class="text-slate-600 whitespace-pre-line"></div>
             </div>
 
             <div id="detail-mission-link-container" class="mb-5 hidden">
                 <a id="detail-mission-link-btn" href="#" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-xl transition">
                     <i data-lucide="external-link" class="w-4 h-4"></i>
-                    <span>Buka Link Referensi / Tugas</span>
+                    <span>Buka Link Referensi / Laporan</span>
                 </a>
             </div>
 
@@ -2561,7 +2748,7 @@
     <div id="submit-mission-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
         <div class="bg-white rounded-2xl p-6 max-w-md w-full border border-slate-200 shadow-2xl">
             <h3 class="font-extrabold text-slate-900 text-base mb-1" id="submit-misi-title">Kirim Link Video Konten</h3>
-            <p class="text-xs text-slate-500 mb-4">Pastikan Anda telah mengunggah video pengerjaan tugas Anda ke media sosial sebelum mengirim link.</p>
+            <p class="text-xs text-slate-500 mb-4">Pastikan Anda telah mengunggah video pengerjaan laporan Anda ke media sosial sebelum mengirim link.</p>
             <form onsubmit="submitMissionClaim(event)" class="space-y-4 text-xs">
                 <div>
                     <label class="block font-bold text-slate-700 mb-1">Link Video Konten (URL TikTok, YouTube, Shorts, Reels)</label>
@@ -2815,7 +3002,7 @@
         /* KONFIGURASI EMAILJS (NOTIFIKASI EMAIL OTOMATIS)                   */
         /* -------------------------------------------------------------------
            PENTING: Agar notifikasi email benar-benar terkirim (Pusat Bantuan
-           ke cs@zhedvanois.id, serta notifikasi status transaksi & tugas ke
+           ke cs@zhedvanois.id, serta notifikasi status transaksi & laporan ke
            member), Anda WAJIB mendaftar akun GRATIS di https://www.emailjs.com,
            membuat 1 Email Service + 1 Email Template (dengan variabel
            {{to_email}}, {{subject}}, {{message}}), lalu isi 3 nilai di bawah
@@ -3339,7 +3526,7 @@
                 const myUid = window.currentUserProfile?.uid;
 
                 if (snapshot.empty) {
-                    grid.innerHTML = `<p class="text-xs text-slate-400 text-center py-6 col-span-2">Belum ada tugas aktif tersedia saat ini.</p>`;
+                    grid.innerHTML = `<p class="text-xs text-slate-400 text-center py-6 col-span-2">Belum ada laporan aktif tersedia saat ini.</p>`;
                     return;
                 }
 
@@ -3348,7 +3535,7 @@
                 snapshot.forEach(docSnap => {
                     const m = { id: docSnap.id, ...docSnap.data() };
 
-                    // Fitur Bagikan Tugas: hanya tampilkan tugas khusus jika member termasuk yang dipilih
+                    // Fitur Bagikan Laporan: hanya tampilkan laporan khusus jika member termasuk yang dipilih
                     const isTargeted = m.visibility === 'selected';
                     const isVisibleToMe = !isTargeted || (Array.isArray(m.targetUserIds) && myUid && m.targetUserIds.includes(myUid));
                     if (!isVisibleToMe) return;
@@ -3364,11 +3551,11 @@
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <span class="px-2.5 py-1 bg-amber-50 text-amber-900 text-[10px] font-black uppercase rounded-lg border border-amber-200 flex items-center gap-1">
                                         <i data-lucide="youtube" class="w-3.5 h-3.5 text-red-600"></i>
-                                        <span>Video Tugas</span>
+                                        <span>Video Laporan</span>
                                     </span>
                                     <span class="text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-full">+${formatRupiah(m.reward)}</span>
                                 </div>
-                                ${isTargeted ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 mb-2 bg-purple-50 text-purple-800 text-[9px] font-black uppercase rounded-full border border-purple-200"><i data-lucide="star" class="w-3 h-3"></i> Tugas Khusus Untukmu</span>` : ''}
+                                ${isTargeted ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 mb-2 bg-purple-50 text-purple-800 text-[9px] font-black uppercase rounded-full border border-purple-200"><i data-lucide="star" class="w-3 h-3"></i> Laporan Khusus Untukmu</span>` : ''}
                                 <h4 class="font-extrabold text-slate-900 text-sm mb-2 line-clamp-2">${m.title}</h4>
                                 <p class="text-xs text-slate-500 mb-4 line-clamp-2 leading-relaxed">${m.description}</p>
                             </div>
@@ -3385,11 +3572,11 @@
                         </div>
                     `;
                 });
-                grid.innerHTML = visibleCount > 0 ? html : `<p class="text-xs text-slate-400 text-center py-6 col-span-2">Belum ada tugas aktif tersedia saat ini.</p>`;
+                grid.innerHTML = visibleCount > 0 ? html : `<p class="text-xs text-slate-400 text-center py-6 col-span-2">Belum ada laporan aktif tersedia saat ini.</p>`;
                 safeLucideIcons();
             }, (err) => console.error("Error missions:", err));
 
-            // Realtime Tracker Tugas Member
+            // Realtime Tracker Laporan Member
             onSnapshot(CLAIMS_COL, (snapshot) => {
                 const userTrackerContainer = document.getElementById('user-mision-tracker-list');
                 window.allTrackersMap = {};
@@ -3406,7 +3593,7 @@
                         userTrackerContainer.innerHTML = `
                             <div class="text-center py-8 text-slate-400 text-xs">
                                 <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
-                                <p>Anda belum pernah mengirimkan klaim video tugas.</p>
+                                <p>Anda belum pernah mengirimkan klaim video laporan.</p>
                             </div>
                         `;
                     } else {
@@ -3662,7 +3849,7 @@
         }
 
         /* ----------------------------------------------------------------- */
-        /* 4. TUGAS DETAIL & SUBMISSION LOGIC                                 */
+        /* 4. LAPORAN DETAIL & SUBMISSION LOGIC                                 */
         /* ----------------------------------------------------------------- */
         window.openMissionDetailModal = (missionId) => {
             const m = window.allMissionsMap[missionId];
@@ -3681,14 +3868,14 @@
             if (embedUrl) {
                 videoContainer.innerHTML = `
                     <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-800 shadow-md">
-                        <iframe src="${embedUrl}" title="Video Tugas YouTube" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <iframe src="${embedUrl}" title="Video Laporan YouTube" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                 `;
             } else {
                 videoContainer.innerHTML = `
                     <div class="w-full p-6 rounded-xl bg-slate-100 border border-slate-200 text-center text-xs text-slate-500 font-medium flex flex-col items-center justify-center gap-1">
                         <i data-lucide="video-off" class="w-6 h-6 text-slate-400"></i>
-                        <span>Tidak ada pratinjau video YouTube untuk tugas ini.</span>
+                        <span>Tidak ada pratinjau video YouTube untuk laporan ini.</span>
                     </div>
                 `;
             }
@@ -3765,8 +3952,8 @@
             // Notifikasi Email: Status PENDING ke Member
             window.sendEmailNotification({
                 to_email: u.email,
-                subject: `Klaim Tugas "${m.title}" Sedang Diverifikasi (PENDING)`,
-                message: `Halo ${u.nama},\n\nKlaim video konten untuk tugas "${m.title}" telah kami terima dan sedang menunggu verifikasi Admin ZHEDVANOIS.\n\nLink Video: ${proofUrl}\n\nTerima kasih.`
+                subject: `Klaim Laporan "${m.title}" Sedang Diverifikasi (PENDING)`,
+                message: `Halo ${u.nama},\n\nKlaim video konten untuk laporan "${m.title}" telah kami terima dan sedang menunggu verifikasi Admin ZHEDVANOIS.\n\nLink Video: ${proofUrl}\n\nTerima kasih.`
             });
         };
 
@@ -3856,7 +4043,7 @@
 
             const trackers = Object.values(window.allTrackersMap);
             if (trackers.length === 0) {
-                container.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">Belum ada pengajuan klaim tracker tugas.</p>';
+                container.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">Belum ada pengajuan klaim tracker laporan.</p>';
                 return;
             }
 
@@ -3878,7 +4065,7 @@
                                 <span class="font-extrabold text-slate-900">${c.userNama} (${c.username})</span>
                                 <span class="text-slate-400 font-mono text-[10px]">${dateStr}</span>
                             </div>
-                            <p class="font-bold text-slate-800">Tugas: ${c.missionTitle} (+${formatRupiah(c.reward)})</p>
+                            <p class="font-bold text-slate-800">Laporan: ${c.missionTitle} (+${formatRupiah(c.reward)})</p>
                             <p class="text-slate-600">Link Video: <a href="${c.proof}" target="_blank" class="text-blue-600 font-mono underline break-all">${c.proof}</a></p>
                             ${c.adminNotes ? `<p class="text-[11px] text-amber-900 font-medium">Catatan Admin: ${c.adminNotes}</p>` : ''}
                         </div>
@@ -3919,7 +4106,7 @@
                 container.innerHTML = `
                     <div class="text-center py-8 text-slate-400 text-xs">
                         <i data-lucide="bar-chart-3" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
-                        <p>Anda belum pernah mengirimkan link video tugas.</p>
+                        <p>Anda belum pernah mengirimkan link video laporan.</p>
                     </div>
                 `;
                 return;
@@ -3992,7 +4179,7 @@
 
             const memberRows = Object.values(perMember);
             if (memberRows.length === 0) {
-                perMemberBody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada data video tugas.</td></tr>';
+                perMemberBody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada data video laporan.</td></tr>';
             } else {
                 memberRows.sort((a,b) => b.views - a.views);
                 perMemberBody.innerHTML = memberRows.map(r => `
@@ -4008,7 +4195,7 @@
             }
 
             if (trackers.length === 0) {
-                detailBody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-slate-400">Belum ada video tugas yang dikirim member.</td></tr>';
+                detailBody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-slate-400">Belum ada video laporan yang dikirim member.</td></tr>';
             } else {
                 const sorted = [...trackers].sort((a,b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0));
                 detailBody.innerHTML = sorted.map(c => {
@@ -4337,7 +4524,7 @@
                 renderAdminMembersTable();
                 renderVisitorAnalytics();
 
-                // Perbarui juga daftar checklist target tugas (jika sedang terbuka)
+                // Perbarui juga daftar checklist target laporan (jika sedang terbuka)
                 if (document.getElementById('mission-target-member-list')) {
                     window.renderMissionTargetMemberList();
                 }
@@ -4356,7 +4543,7 @@
             onSnapshot(MISSIONS_COL, (snapshot) => {
                 const container = document.getElementById('admin-missions-list');
                 if (!container) return;
-                if (snapshot.empty) { container.innerHTML = '<p class="text-xs text-slate-400">Belum ada tugas diterbitkan.</p>'; return; }
+                if (snapshot.empty) { container.innerHTML = '<p class="text-xs text-slate-400">Belum ada laporan diterbitkan.</p>'; return; }
                 let html = '';
                 snapshot.forEach(docSnap => {
                     const m = { id: docSnap.id, ...docSnap.data() };
@@ -4378,7 +4565,7 @@
                                 ${isTargeted && targetNames ? `<p class="text-[10px] text-slate-400 mt-1 truncate" title="${targetNames}">Penerima: ${targetNames}</p>` : ''}
                             </div>
                             <button onclick="deleteMission('${m.id}')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-lg text-[11px] shrink-0">
-                                Hapus Tugas
+                                Hapus Laporan
                             </button>
                         </div>
                     `;
@@ -4467,7 +4654,7 @@
 
         // Admin Action Handlers
 
-        // Fitur Bagikan Tugas ke Member Terpilih: State & Helper Checklist Member
+        // Fitur Bagikan Laporan ke Member Terpilih: State & Helper Checklist Member
         window.missionTargetSelectedUids = window.missionTargetSelectedUids || new Set();
 
         window.toggleMissionTargetSelector = () => {
@@ -4530,7 +4717,7 @@
             const targetUserIds = visibility === 'selected' ? Array.from(window.missionTargetSelectedUids) : [];
 
             if (visibility === 'selected' && targetUserIds.length === 0) {
-                window.showToast("Pilih minimal 1 member untuk tugas khusus terlebih dahulu.");
+                window.showToast("Pilih minimal 1 member untuk laporan khusus terlebih dahulu.");
                 return;
             }
 
@@ -4546,8 +4733,8 @@
             });
 
             window.showToast(visibility === 'selected'
-                ? `Tugas khusus berhasil dibagikan ke ${targetUserIds.length} member terpilih!`
-                : "Tugas video berhasil diterbitkan ke semua member!");
+                ? `Laporan khusus berhasil dibagikan ke ${targetUserIds.length} member terpilih!`
+                : "Laporan video berhasil diterbitkan ke semua member!");
 
             e.target.reset();
             window.missionTargetSelectedUids = new Set();
@@ -4557,7 +4744,7 @@
 
         window.deleteMission = async (mId) => {
             await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'missions', mId));
-            window.showToast("Tugas berhasil dihapus.");
+            window.showToast("Laporan berhasil dihapus.");
         };
 
         window.handleAdminAddProduct = async (e) => {
@@ -4888,8 +5075,8 @@
 
                 window.sendEmailNotification({
                     to_email: uData.email,
-                    subject: `Klaim Tugas Anda telah DISETUJUI (+${formatRupiah(reward)})`,
-                    message: `Halo ${uData.nama},\n\nKlaim video konten untuk tugas "${c ? c.missionTitle : ''}" telah DISETUJUI oleh Admin. Saldo sebesar ${formatRupiah(reward)} telah ditambahkan ke dompet Anda.\n\nTerima kasih.`
+                    subject: `Klaim Laporan Anda telah DISETUJUI (+${formatRupiah(reward)})`,
+                    message: `Halo ${uData.nama},\n\nKlaim video konten untuk laporan "${c ? c.missionTitle : ''}" telah DISETUJUI oleh Admin. Saldo sebesar ${formatRupiah(reward)} telah ditambahkan ke dompet Anda.\n\nTerima kasih.`
                 });
             }
         };
@@ -4902,15 +5089,15 @@
             if (c) {
                 window.sendEmailNotification({
                     to_email: c.username,
-                    subject: `Klaim Tugas Anda DITOLAK`,
-                    message: `Halo ${c.userNama},\n\nMohon maaf, klaim video konten untuk tugas "${c.missionTitle}" Anda ditolak oleh Admin.\n\nSilakan kunjungi menu Pusat Bantuan jika Anda memerlukan penjelasan lebih lanjut.`
+                    subject: `Klaim Laporan Anda DITOLAK`,
+                    message: `Halo ${c.userNama},\n\nMohon maaf, klaim video konten untuk laporan "${c.missionTitle}" Anda ditolak oleh Admin.\n\nSilakan kunjungi menu Pusat Bantuan jika Anda memerlukan penjelasan lebih lanjut.`
                 });
             }
         };
 
         window.deleteTracker = async (claimId) => {
             await deleteDoc(doc(CLAIMS_COL, claimId));
-            window.showToast("Tracker tugas berhasil dihapus.");
+            window.showToast("Tracker laporan berhasil dihapus.");
         };
 
         // Aksi Admin - Pusat Bantuan (Keluhan Member)
@@ -4985,17 +5172,17 @@
                 adminNotes: document.getElementById('edit-tracker-notes').value.trim()
             });
 
-            window.showToast("Tracker tugas member berhasil diperbarui!");
+            window.showToast("Tracker laporan member berhasil diperbarui!");
             closeEditTrackerModal();
 
             // Notifikasi Email jika status berubah (approved/rejected)
             if (newStatus !== c.status && (newStatus === 'approved' || newStatus === 'rejected')) {
                 window.sendEmailNotification({
                     to_email: c.username,
-                    subject: newStatus === 'approved' ? `Klaim Tugas Anda telah DISETUJUI (+${formatRupiah(newReward)})` : `Klaim Tugas Anda DITOLAK`,
+                    subject: newStatus === 'approved' ? `Klaim Laporan Anda telah DISETUJUI (+${formatRupiah(newReward)})` : `Klaim Laporan Anda DITOLAK`,
                     message: newStatus === 'approved'
-                        ? `Halo ${c.userNama},\n\nKlaim video konten untuk tugas "${c.missionTitle}" telah DISETUJUI oleh Admin. Saldo sebesar ${formatRupiah(newReward)} telah ditambahkan ke dompet Anda.\n\nTerima kasih.`
-                        : `Halo ${c.userNama},\n\nMohon maaf, klaim video konten untuk tugas "${c.missionTitle}" Anda ditolak oleh Admin.\n\nSilakan kunjungi menu Pusat Bantuan jika Anda memerlukan penjelasan lebih lanjut.`
+                        ? `Halo ${c.userNama},\n\nKlaim video konten untuk laporan "${c.missionTitle}" telah DISETUJUI oleh Admin. Saldo sebesar ${formatRupiah(newReward)} telah ditambahkan ke dompet Anda.\n\nTerima kasih.`
+                        : `Halo ${c.userNama},\n\nMohon maaf, klaim video konten untuk laporan "${c.missionTitle}" Anda ditolak oleh Admin.\n\nSilakan kunjungi menu Pusat Bantuan jika Anda memerlukan penjelasan lebih lanjut.`
                 });
             }
         };
