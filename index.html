@@ -2881,7 +2881,7 @@ lucide.createIcons();
                     <i data-lucide="user-check" class="w-5 h-5"></i>
                 </div>
                 <h3 class="text-base font-black text-slate-900">Lengkapi Data Diri</h3>
-                <p class="text-xs text-slate-500 mt-1">Akun Google berhasil terhubung. Mohon lengkapi data berikut untuk mengaktifkan akun member Anda.</p>
+                <p class="text-xs text-slate-500 mt-1">Akun berhasil terhubung. Mohon lengkapi data berikut untuk mengaktifkan akun member Anda.</p>
             </div>
 
             <div id="google-profile-alert-box" class="hidden mx-6 mt-4 p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200"></div>
@@ -2894,7 +2894,7 @@ lucide.createIcons();
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Email (Akun Google)</label>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Email Akun</label>
                     <input type="email" id="gp-email" disabled
                         class="w-full px-3.5 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 text-xs font-medium cursor-not-allowed">
                 </div>
@@ -3250,8 +3250,10 @@ lucide.createIcons();
                         setupAdminDashboardUI();
                         setupRealtimeListeners();
                         showAppSection(window.location.hash.replace('#', '') || 'beranda');
-                    } else if (isGoogleUser) {
-                        // Akun Google baru pertama kali masuk -> minta lengkapi data diri dulu
+                    } else {
+                        // Akun Auth ada tetapi dokumen member di Firestore tidak ada
+                        // (Google baru pertama kali masuk, ATAU member sudah dihapus admin lalu login/reset sandi lagi)
+                        // -> minta lengkapi data diri dulu agar tersimpan & muncul di Admin Panel
                         window.pendingGoogleUser = user;
                         document.getElementById('gp-nama').value = user.displayName || '';
                         document.getElementById('gp-email').value = user.email || '';
@@ -3261,25 +3263,6 @@ lucide.createIcons();
                         viewApp.classList.add('hidden');
                         profileModal.classList.remove('hidden');
                         profileModal.classList.add('flex');
-                    } else {
-                        // Fallback untuk akun non-google tanpa dokumen (kondisi tak terduga)
-                        window.currentUserProfile = {
-                            uid: user.uid,
-                            email: user.email,
-                            nama: 'Member',
-                            role: user.email.includes('admin') ? 'admin' : 'member',
-                            saldo: 0,
-                            level: 1,
-                            pinaltyPoin: 0
-                        };
-
-                        viewAuth.classList.add('hidden');
-                        viewApp.classList.remove('hidden');
-
-                        setupUserDashboardUI();
-                        setupAdminDashboardUI();
-                        setupRealtimeListeners();
-                        showAppSection(window.location.hash.replace('#', '') || 'beranda');
                     }
                 } catch(err) {
                     console.error("Error loading user profile:", err);
@@ -3358,7 +3341,7 @@ lucide.createIcons();
                 window.showToast("Pendaftaran berhasil!");
             } catch (err) {
                 alertBox.className = "m-6 mb-0 p-4 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200";
-                alertBox.textContent = "Pendaftaran gagal: " + err.message;
+                alertBox.textContent = (err.code === 'auth/email-already-in-use') ? "Email ini sudah terdaftar. Silakan Masuk (login) menggunakan email tersebut; jika lupa sandi, atur ulang sandi lalu login. Anda akan diminta melengkapi data diri kembali." : "Pendaftaran gagal: " + err.message;
                 alertBox.classList.remove('hidden');
             }
         };
@@ -3408,7 +3391,7 @@ lucide.createIcons();
             try {
                 await setDoc(doc(USERS_COL, user.uid), {
                     email, nama, nik, wa, ttl, bank, norek, nama_pemilik,
-                    saldo: 0, level: 1, pinaltyPoin: 0, role, createdAt: new Date().toISOString(), authProvider: 'google'
+                    saldo: 0, level: 1, pinaltyPoin: 0, role, createdAt: new Date().toISOString(), authProvider: (user.providerData?.some(p => p.providerId === 'google.com') ? 'google' : 'password')
                 });
 
                 window.pendingGoogleUser = null;
@@ -3424,7 +3407,7 @@ lucide.createIcons();
                 setupAdminDashboardUI();
                 setupRealtimeListeners();
                 showAppSection('beranda');
-                window.showToast("Akun Google berhasil diaktifkan!");
+                window.showToast("Akun member berhasil diaktifkan!");
             } catch (err) {
                 alertBox.className = "hidden mx-6 mt-4 p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200";
                 alertBox.textContent = "Gagal menyimpan data: " + err.message;
