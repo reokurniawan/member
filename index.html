@@ -318,6 +318,7 @@
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZHEDVANOIS.ID — Creative Agency & ERP</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdn.tailwindcss.com"><\/script>
 <script src="https://unpkg.com/lucide@latest"><\/script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"><\/script>
@@ -337,49 +338,145 @@ input,select{border:1px solid #cbd5e1;border-radius:.5rem;padding:.45rem .6rem;f
 <!-- LANDING -->
 <div id="land">
 <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-100">
- <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-  <a href="#" class="flex items-center gap-2"><img src="logo.png" alt="Logo" class="h-9 w-9 object-contain" onerror="this.style.display='none'"><span class="hd font-extrabold text-lg text-blue-600 tracking-tight">ZHEDVANOIS.ID</span></a>
-  <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-600"><a href="#beranda" class="hover:text-blue-600">Beranda</a><a href="#solusi" class="hover:text-blue-600">Solusi Bisnis</a><a href="#fitur" class="hover:text-blue-600">Fitur Sistem</a><a href="#sektor" class="hover:text-blue-600">Sektor Industri</a></nav>
-  <button class="btn inline-flex items-center gap-2" onclick="openLogin()" aria-label="Log in atau Daftar"><i data-lucide="log-in" class="w-4 h-4"></i><span>Log in / Daftar</span></button>
- </div></header>
+ <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+  <a href="#beranda" class="flex items-center gap-2 shrink-0"><img src="logo.png" alt="Logo" class="h-9 w-9 object-contain" onerror="this.style.display='none'"><span class="hd font-extrabold text-lg text-blue-600 tracking-tight">ZHEDVANOIS.ID</span></a>
+  <nav class="hidden lg:flex gap-5 text-sm font-medium text-slate-600"><a href="#beranda" class="hover:text-blue-600">Beranda</a><a href="#tentang" class="hover:text-blue-600">Tentang Kami</a><a href="#sektor" class="hover:text-blue-600">3 Sektor Utama</a><a href="#materi-erp" class="hover:text-blue-600">Materi ERP</a><a href="#demo" class="hover:text-blue-600">Demo ERP</a></nav>
+  <div class="flex items-center gap-2">
+   <button class="btn inline-flex items-center gap-2" onclick="openLogin()" aria-label="Log in atau Daftar"><i data-lucide="log-in" class="w-4 h-4"></i><span>Log in / Daftar</span></button>
+   <button id="kr-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu"><i class="fas fa-bars text-lg"></i></button>
+  </div>
+ </div>
+ <div id="kr-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 text-sm font-medium text-slate-700">
+  <a href="#beranda" class="block py-2">Beranda</a><a href="#tentang" class="block py-2">Tentang Kami</a><a href="#sektor" class="block py-2">3 Sektor Utama</a><a href="#materi-erp" class="block py-2">Materi ERP</a><a href="#demo" class="block py-2">Demo ERP</a>
+ </div>
+</header>
 
+<!-- HERO -->
 <section id="beranda" class="max-w-6xl mx-auto px-4 pt-14 grid md:grid-cols-2 gap-8 items-center">
  <div>
-  <span class="bd b">Creative Agency & ERP</span>
-  <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mt-4">Kendalikan Seluruh Operasional Bisnis Anda dalam <span class="text-blue-600">Satu Dasbor Real-Time.</span></h1>
-  <p class="text-slate-600 mt-4">PT ZHEDVANOIS CREATIVE AGENCY membangun website, branding digital, dan sistem ERP custom — dari kasir, stok, absensi, hingga penggajian — yang disesuaikan dengan cara kerja bisnis Anda.</p>
+  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-semibold uppercase tracking-wider"><span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>Ekosistem Kreatif, Media &amp; Teknologi Bisnis</span>
+  <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mt-4">Inovasi Digital &amp; Solusi <span class="text-blue-600">ERP Terintegrasi</span> untuk Masa Depan Bisnis</h1>
+  <p class="text-slate-600 mt-4"><b>PT Zhedvanois Creative Agency (ZHEDVANOIS.ID)</b> adalah agensi digital progresif dan pelopor transformasi bisnis yang mengintegrasikan kekuatan media kreatif, distribusi visual, hingga sistem Enterprise Resource Planning (ERP).</p>
   <div class="flex flex-wrap gap-3 mt-6"><button class="btn" onclick="openSel()">Coba Demo Interaktif</button><a class="btn2" target="_blank" href="https://wa.me/6285190802348?text=Halo%20PT%20Zhedvanois%20Creative%20Agency,%20saya%20tertarik%20konsultasi%20sistem%20ERP">Konsultasi via WhatsApp</a></div>
  </div>
  <img src="gambar1.png" alt="Tim berdiskusi" class="fade w-full" onerror="this.style.display='none'">
 </section>
 
-<section id="solusi" class="max-w-6xl mx-auto px-4 py-14">
- <h2 class="text-2xl md:text-3xl font-extrabold text-center">Masalah yang Kami Selesaikan</h2>
- <div class="grid md:grid-cols-2 gap-5 mt-8">
-  <div class="card border-red-100"><h3 class="font-bold text-red-600 mb-3">Cara Lama</h3><ul class="space-y-2 text-sm text-slate-600"><li>✗ Rekap Excel manual, rawan salah</li><li>✗ Stok fisik selisih dengan catatan</li><li>✗ Absensi titip, tidak bisa dilacak</li><li>✗ Laporan telat, keputusan terlambat</li></ul></div>
-  <div class="card border-blue-200 bg-blue-50/40"><h3 class="font-bold text-blue-600 mb-3">Sistem Terintegrasi ZHEDVANOIS</h3><ul class="space-y-2 text-sm text-slate-700"><li>✓ Transaksi otomatis masuk laporan</li><li>✓ Stok berkurang real-time saat penjualan</li><li>✓ Absensi berbasis lokasi GPS</li><li>✓ Dasbor owner kapan saja, dari HP</li></ul></div>
- </div>
- <div class="grid md:grid-cols-2 gap-6 mt-10 items-center">
-  <img src="gambar2.png" alt="Presentasi pengusaha" class="fade w-full" onerror="this.style.display='none'">
-  <div><h3 class="text-xl font-extrabold">Tentang PT ZHEDVANOIS CREATIVE AGENCY</h3><p class="text-slate-600 mt-3 text-sm">Kami adalah mitra digital untuk pemilik bisnis: Creative Agency (branding, website, konten) dan pengembangan ERP custom untuk F&B, retail, properti, manufaktur, serta jasa. Tujuan kami sederhana — bisnis Anda berjalan rapi, transparan, dan bisa dipantau dari mana saja.</p></div>
+<!-- TENTANG -->
+<section id="tentang" class="max-w-6xl mx-auto px-4 py-16">
+ <div class="grid lg:grid-cols-12 gap-10 items-center">
+  <div class="lg:col-span-6 space-y-5">
+   <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Profil Perusahaan</span>
+   <h2 class="text-2xl md:text-3xl font-extrabold">Tentang ZHEDVANOIS.ID</h2>
+   <p class="text-slate-600 text-sm leading-relaxed">Berada di bawah naungan resmi <b>PT Zhedvanois Creative Agency</b>, ZHEDVANOIS.ID hadir sebagai payung kreatif dan teknologi yang adaptif untuk menjawab tantangan era digital modern.</p>
+   <p class="text-slate-600 text-sm leading-relaxed">Kami memadukan jurnalisme digital aktual, kurasi konten multimedia berdaya viral tinggi, strategi agensi berbasis data, hingga pengembangan sistem otomasi perusahaan (ERP) untuk membantu kreator, brand, maupun korporasi tumbuh secara berkelanjutan.</p>
+   <div class="grid sm:grid-cols-2 gap-4">
+    <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100"><div class="flex items-center gap-2 mb-2"><i class="fas fa-eye text-blue-600"></i><h4 class="font-bold">Visi Kami</h4></div><p class="text-sm text-slate-600">Menjadi pelopor ekosistem media digital dan teknologi bisnis terdepan di Indonesia yang menginspirasi dan mendorong efisiensi industri.</p></div>
+    <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100"><div class="flex items-center gap-2 mb-2"><i class="fas fa-bullseye text-blue-600"></i><h4 class="font-bold">Misi Kami</h4></div><p class="text-sm text-slate-600">Menerapkan strategi berbasis data dan teknologi terpadu untuk memaksimalkan jangkauan audiens serta produktivitas operasional klien.</p></div>
+   </div>
+  </div>
+  <div class="lg:col-span-6">
+   <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-7 sm:p-9 text-white shadow-xl">
+    <h3 class="text-xl font-bold mb-5">Ekosistem &amp; Fokus ZHEDVANOIS.ID</h3>
+    <ul class="space-y-5">
+     <li class="flex items-start gap-4"><div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><i class="fas fa-newspaper text-blue-200"></i></div><div><h4 class="font-bold">Platform Media Berita Digital &amp; Ruang Baca</h4><p class="text-blue-100 text-sm mt-1">Portal berita terkurasi, aktual, dan kredibel serta ruang literasi publik (Komplek Suara &amp; Ruang Baca) yang edukatif.</p></div></li>
+     <li class="flex items-start gap-4"><div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><i class="fas fa-film text-blue-200"></i></div><div><h4 class="font-bold">Layanan Video Clipping &amp; Distribusi Konten</h4><p class="text-blue-100 text-sm mt-1">Mengolah konten berdurasi panjang menjadi short-form content bernilai tinggi untuk TikTok, Instagram Reels, dan YouTube Shorts.</p></div></li>
+     <li class="flex items-start gap-4"><div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><i class="fas fa-network-wired text-blue-200"></i></div><div><h4 class="font-bold">Kemitraan Strategis &amp; Transformasi Digital</h4><p class="text-blue-100 text-sm mt-1">Membangun kolaborasi jangka panjang dengan kreator, pelaku UMKM, dan korporasi melalui dukungan agensi serta infrastruktur ERP.</p></div></li>
+    </ul>
+   </div>
+  </div>
  </div>
 </section>
 
+<!-- 3 SEKTOR -->
+<section id="sektor" class="bg-slate-50 border-t border-slate-100 py-16"><div class="max-w-6xl mx-auto px-4">
+ <div class="text-center max-w-3xl mx-auto mb-12">
+  <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Lini Bisnis Utama</span>
+  <h2 class="text-2xl md:text-3xl font-extrabold mt-2 mb-3">3 Sektor Strategis Perusahaan</h2>
+  <p class="text-slate-600 text-sm">PT Zhedvanois Creative Agency menggerakkan pertumbuhan bisnis klien melalui tiga pilar utama yang saling terintegrasi.</p>
+ </div>
+ <div class="grid md:grid-cols-3 gap-6">
+  <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:border-blue-300 transition flex flex-col">
+   <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-5"><i class="fas fa-palette"></i></div>
+   <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold w-fit mb-3">Sektor 01</span>
+   <h3 class="text-xl font-bold mb-3">Digital Creative</h3>
+   <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-grow">Produksi aset kreatif modern yang dirancang untuk menarik perhatian audiens secara instan. Mencakup produksi video pendek (video clipping), desain visual branding, penulisan artikel SEO, serta pengelolaan media berita digital.</p>
+   <ul class="space-y-2 text-sm text-slate-700 border-t border-slate-100 pt-4"><li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i> Short-Form Video &amp; Clipping</li><li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i> Produksi Konten Multimedia</li><li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i> Publikasi Media &amp; Jurnalistik Digital</li></ul>
+  </div>
+  <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:border-blue-300 transition flex flex-col">
+   <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl mb-5 shadow-md"><i class="fas fa-bullhorn"></i></div>
+   <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold w-fit mb-3">Sektor 02</span>
+   <h3 class="text-xl font-bold mb-3">Agency</h3>
+   <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-grow">Mitra strategis pemasaran dan distribusi konten berbasis data. Kami membantu brand, institusi, dan kreator merancang kampanye digital, manajemen media sosial, optimasi keterlibatan audiens (engagement), serta peningkatan konversi penjualan.</p>
+   <ul class="space-y-2 text-sm text-slate-700 border-t border-slate-100 pt-4"><li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i> Strategi &amp; Distribusi Konten</li><li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i> Manajemen Brand &amp; Kampanye</li><li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i> Optimasi Reach &amp; Virality</li></ul>
+  </div>
+  <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:border-blue-300 transition flex flex-col">
+   <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-5"><i class="fas fa-server"></i></div>
+   <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold w-fit mb-3">Sektor 03 • Pelopor ERP</span>
+   <h3 class="text-xl font-bold mb-3">Sistem ERP</h3>
+   <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-grow">Sebagai pelopor solusi Enterprise Resource Planning (ERP), kami menghadirkan sistem perangkat lunak terpadu untuk mengotomatisasi proses bisnis inti perusahaan—mulai dari keuangan, SDM, inventaris, hingga pelaporan operasional real-time.</p>
+   <ul class="space-y-2 text-sm text-slate-700 border-t border-slate-100 pt-4"><li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i> Integrasi Data Antar Divisi</li><li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i> Otomasi Alur Kerja &amp; Keuangan</li><li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i> Dashboard Analitik Real-Time</li></ul>
+  </div>
+ </div>
+</div></section>
+
+<!-- MATERI ERP -->
+<section id="materi-erp" class="max-w-6xl mx-auto px-4 py-16">
+ <div class="bg-blue-50/70 border border-blue-100 rounded-3xl p-6 sm:p-10">
+  <div class="max-w-3xl mb-8">
+   <span class="inline-block px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold uppercase tracking-wider mb-3">Materi Pengetahuan Produk</span>
+   <h2 class="text-2xl md:text-3xl font-extrabold mb-3">Apa Itu ERP (Enterprise Resource Planning)?</h2>
+   <p class="text-slate-700 leading-relaxed"><b>ERP (Enterprise Resource Planning)</b> adalah sistem perangkat lunak terintegrasi yang digunakan oleh perusahaan untuk mengelola, menyatukan, dan mengotomatisasi seluruh aktivitas bisnis harian dalam satu database terpusat.</p>
+  </div>
+  <div class="grid lg:grid-cols-2 gap-6">
+   <div class="bg-white rounded-2xl p-6 border border-blue-100 shadow-sm">
+    <h3 class="text-lg font-bold mb-3 flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm"><i class="fas fa-lightbulb"></i></span>Mengapa Bisnis Membutuhkan ERP?</h3>
+    <p class="text-slate-600 text-sm leading-relaxed mb-4">Tanpa ERP, setiap divisi (Keuangan, Penjualan, Gudang, HRD) sering bekerja menggunakan aplikasi atau pencatatan terpisah sehingga rawan terjadi selisih data, keterlambatan laporan, dan pemborosan biaya.</p>
+    <div class="space-y-3 text-sm">
+     <div class="flex items-start gap-3"><i class="fas fa-check text-blue-600 mt-1"></i><span class="text-slate-700"><b>Satu Sumber Data (Single Source of Truth):</b> Semua divisi mengakses data yang sama secara akurat dan real-time.</span></div>
+     <div class="flex items-start gap-3"><i class="fas fa-check text-blue-600 mt-1"></i><span class="text-slate-700"><b>Efisiensi Waktu &amp; Biaya:</b> Mengurangi input manual berulang dan meminimalkan kesalahan manusia (human error).</span></div>
+     <div class="flex items-start gap-3"><i class="fas fa-check text-blue-600 mt-1"></i><span class="text-slate-700"><b>Keputusan Lebih Cepat:</b> Pimpinan perusahaan dapat memantau arus kas, stok, dan performa penjualan kapan saja.</span></div>
+    </div>
+   </div>
+   <div class="bg-white rounded-2xl p-6 border border-blue-100 shadow-sm">
+    <h3 class="text-lg font-bold mb-3 flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm"><i class="fas fa-cubes"></i></span>Modul Utama dalam Sistem ERP</h3>
+    <div class="grid sm:grid-cols-2 gap-3 text-sm">
+     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100"><h4 class="font-bold text-blue-700 mb-1"><i class="fas fa-coins mr-1.5"></i> Keuangan &amp; Akuntansi</h4><p class="text-slate-600 text-xs">Pengelolaan arus kas, pembukuan otomatis, faktur (invoicing), dan laporan laba rugi.</p></div>
+     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100"><h4 class="font-bold text-blue-700 mb-1"><i class="fas fa-handshake mr-1.5"></i> Sales &amp; CRM</h4><p class="text-slate-600 text-xs">Pelacakan prospek klien, penawaran harga, kontrak, hingga riwayat transaksi pelanggan.</p></div>
+     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100"><h4 class="font-bold text-blue-700 mb-1"><i class="fas fa-boxes mr-1.5"></i> Inventaris &amp; Pengadaan</h4><p class="text-slate-600 text-xs">Kontrol stok barang masuk/keluar, manajemen supplier, dan pemesanan otomatis.</p></div>
+     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100"><h4 class="font-bold text-blue-700 mb-1"><i class="fas fa-users-cog mr-1.5"></i> SDM &amp; Penggajian (HRIS)</h4><p class="text-slate-600 text-xs">Absensi karyawan, evaluasi KPI, laporan harian, dan perhitungan gaji/insentif otomatis.</p></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div id="solusi" class="grid md:grid-cols-2 gap-5 mt-10">
+  <div class="card border-red-100"><h3 class="font-bold text-red-600 mb-3">Cara Lama</h3><ul class="space-y-2 text-sm text-slate-600"><li>✗ Rekap Excel manual, rawan salah</li><li>✗ Stok fisik selisih dengan catatan</li><li>✗ Absensi titip, tidak bisa dilacak</li><li>✗ Laporan telat, keputusan terlambat</li></ul></div>
+  <div class="card border-blue-200 bg-blue-50/40"><h3 class="font-bold text-blue-600 mb-3">Sistem Terintegrasi ZHEDVANOIS</h3><ul class="space-y-2 text-sm text-slate-700"><li>✓ Transaksi otomatis masuk laporan</li><li>✓ Stok berkurang real-time saat penjualan</li><li>✓ Absensi berbasis lokasi GPS</li><li>✓ Dasbor owner kapan saja, dari HP</li></ul></div>
+ </div>
+ <div class="mt-10"><img src="gambar2.png" alt="Presentasi pengusaha" class="fade w-full max-w-3xl mx-auto" onerror="this.style.display='none'"></div>
+</section>
+
+<!-- FITUR -->
 <section id="fitur" class="bg-slate-50 py-14"><div class="max-w-6xl mx-auto px-4">
  <h2 class="text-2xl md:text-3xl font-extrabold text-center">Fitur Sistem</h2>
  <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4 mt-8" id="feats"></div>
  <div class="mt-10"><img src="gambar3.png" alt="Kesepakatan bisnis" class="fade w-full max-w-3xl mx-auto" onerror="this.style.display='none'"></div>
 </div></section>
 
-<section id="sektor" class="max-w-6xl mx-auto px-4 py-14">
- <h2 class="text-2xl md:text-3xl font-extrabold text-center">Sektor Industri</h2>
+<!-- DEMO PER SEKTOR INDUSTRI -->
+<section id="demo" class="max-w-6xl mx-auto px-4 py-14">
+ <h2 class="text-2xl md:text-3xl font-extrabold text-center">Demo ERP per Sektor Industri</h2>
+ <p class="text-slate-600 text-sm text-center mt-2">Coba langsung sistem ERP kami sesuai jenis bisnis Anda.</p>
  <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mt-8" id="sectcards"></div>
 </section>
 
-<footer class="bg-slate-900 text-slate-300 py-10"><div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-6 text-sm">
- <div><div class="flex items-center gap-2"><img src="logo.png" class="h-8 w-8 object-contain bg-white rounded" onerror="this.style.display='none'"><b class="hd text-white text-lg">ZHEDVANOIS.ID</b></div><p class="mt-3">PT ZHEDVANOIS CREATIVE AGENCY — Digital Agency, Custom ERP & Sistem Manajemen Operasional Bisnis.</p></div>
- <div><p>WhatsApp: <a class="text-blue-400" href="https://wa.me/6285190802348">0851-9080-2348</a></p><p>Email: <a class="text-blue-400" href="mailto:cs@zhedvanois.id">cs@zhedvanois.id</a></p><p class="mt-4 text-slate-500">© 2026 PT ZHEDVANOIS CREATIVE AGENCY. Hak cipta dilindungi.</p></div>
+<footer class="bg-slate-900 text-slate-300 py-10"><div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 text-sm">
+ <div><div class="flex items-center gap-2"><img src="logo.png" class="h-8 w-8 object-contain bg-white rounded" onerror="this.style.display='none'"><b class="hd text-white text-lg">ZHEDVANOIS.ID</b></div><p class="mt-3">PT Zhedvanois Creative Agency — Ekosistem terpadu di sektor Digital Creative, Agency, Outsourcing, dan Pelopor Sistem ERP di Indonesia.</p></div>
+ <div><h4 class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Tautan Cepat</h4><ul class="space-y-2"><li><a href="#tentang" class="hover:text-white">Profil ZHEDVANOIS.ID</a></li><li><a href="#sektor" class="hover:text-white">Digital Creative, Agency &amp; ERP</a></li><li><a href="#materi-erp" class="hover:text-white">Materi Pengenalan ERP</a></li></ul></div>
+ <div><h4 class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Kontak &amp; Resmi</h4><p>Website: <a class="text-blue-400" target="_blank" rel="noopener noreferrer" href="https://www.zhedvanois.id">www.zhedvanois.id</a></p><p class="mt-1">WhatsApp: <a class="text-blue-400" href="https://wa.me/6285190802348">0851-9080-2348</a></p><p class="mt-1">Email: <a class="text-blue-400" href="mailto:cs@zhedvanois.id">cs@zhedvanois.id</a></p><p class="mt-4 text-slate-500">© 2026 PT Zhedvanois Creative Agency (ZHEDVANOIS.ID). Hak cipta dilindungi.</p></div>
 </div></footer>
+
 </div>
 
 <!-- SELECTOR -->
@@ -514,6 +611,7 @@ function cuti(){return `<div class="card max-w-md mx-auto"><b>Ajukan Cuti / Izin
 function sendLeave(){S.leaves.push({id:'L'+Date.now(),n:STAFF[0][0],type:$('lt').value,date:$('ld').value||'hari ini',note:$('ln').value||'-',st:'Menunggu Persetujuan'});render()}
 function laporan(){return `<div class="card max-w-md mx-auto"><b>Jadwal Shift Hari Ini</b><p class="text-sm text-slate-600 mt-1">Shift Pagi · 08:00 – 16:00 · ${SECT[S.sec].loc}</p><b class="block mt-4 text-sm">Checklist SOP Harian</b>${TASKS.map((t,i)=>`<label class="flex gap-2 items-center mt-2 text-sm"><input type="checkbox" class="!w-4" ${S.tasks[i]?'checked':''} onchange="S.tasks[${i}]=this.checked;save()">${t}</label>`).join('')}<p class="text-xs text-slate-500 mt-3">Progres otomatis terlihat oleh Owner.</p></div>`}
 if(load()){}
+(function(){const b=$('kr-menu-btn'),m=$('kr-menu');b.addEventListener('click',()=>m.classList.toggle('hidden'));m.addEventListener('click',e=>{if(e.target.tagName=='A')m.classList.add('hidden')})})();
 lucide.createIcons();
 <\/script></body></html>
 </script>
