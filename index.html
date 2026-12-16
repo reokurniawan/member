@@ -306,6 +306,17 @@
 @media(min-width:860px){.co-read-nav{display:flex}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        /* ===== ROLE CONTRACT: tanda verifikasi di samping nama ===== */
+        body.role-contract #user-display-nama::after,
+        body.role-contract #akun-nama::after,
+        body.role-contract #menu-user-name::after,
+        body.role-contract #idc-nama::after {
+            content: "\f058"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+            color: #2563eb; margin-left: .4em; font-size: .8em; display: inline-block;
+        }
+        body.role-contract #idc-nama::after { color: #93c5fd; }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-slate-900 selection:text-white">
 
@@ -853,7 +864,12 @@ lucide.createIcons();
                 </div>
 
                 <!-- Link Navigasi Internal (Dropdown Grup) -->
-                <nav class="p-4 space-y-1.5">
+                <nav id="side-nav" class="p-4 space-y-1.5">
+                    <!-- Pembayaran (hanya tampil untuk akun yang disuspend) -->
+                    <a href="#pembayaran" onclick="showAppSection('pembayaran'); toggleMenu()" id="nav-link-pembayaran" style="display:none" class="items-center gap-3 px-4 py-3 text-sm font-bold text-rose-800 bg-rose-50 hover:bg-rose-100 rounded-xl transition">
+                        <i data-lucide="wallet" class="w-5 h-5 text-rose-700"></i>
+                        <span>Pembayaran</span>
+                    </a>
                     <!-- Akun (paling atas) -->
                     <a href="#akun" onclick="showAppSection('akun'); toggleMenu()" id="nav-link-akun" class="flex items-center gap-3 px-4 py-3 text-sm font-semibold text-slate-900 bg-slate-50 hover:bg-slate-100 rounded-xl transition">
                         <i data-lucide="user" class="w-5 h-5 text-slate-900"></i>
@@ -1107,6 +1123,69 @@ lucide.createIcons();
                         </div>
                     </div>
 
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- HALAMAN PEMBAYARAN: SETORAN MINGGUAN AKUN DISUSPEND        -->
+            <!-- ========================================================= -->
+            <section id="sec-pembayaran" class="hidden max-w-3xl mx-auto px-4 py-8 w-full space-y-5">
+                <div class="rounded-2xl p-5 text-white shadow-lg" style="background:linear-gradient(135deg,#be123c,#9f1239)">
+                    <div class="flex items-center gap-2 mb-1"><i data-lucide="ban" class="w-5 h-5"></i><span class="text-[10px] font-black uppercase tracking-widest">Akun Disuspend</span></div>
+                    <h2 class="text-xl font-black leading-snug">Selesaikan setoran mingguan untuk melanjutkan</h2>
+                    <p id="susp-info" class="text-xs text-rose-100 mt-1">-</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+                    <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-slate-500"></i> Ketentuan Setoran</h3>
+                    <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-5 leading-relaxed">
+                        <li>Setoran mingguan sebesar <b>Rp 100.000</b>, jatuh tempo setiap hari <b>Senin</b>.</li>
+                        <li>Keterlambatan dikenakan denda <b>30% per hari</b> (Rp 30.000 per hari) dari nilai setoran.</li>
+                        <li>Selama akun disuspend, Anda hanya dapat mengakses halaman Pembayaran ini.</li>
+                        <li>Setelah pembayaran diverifikasi Admin, akun dapat diaktifkan kembali oleh Admin.</li>
+                    </ul>
+                </div>
+
+                <div id="susp-summary" class="grid grid-cols-2 gap-3"></div>
+
+                <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-md">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">Pembayaran via QRIS</span>
+                        <span class="bg-white text-slate-900 text-[10px] font-black px-2 py-0.5 rounded">QRIS</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">Scan QRIS, bayar sesuai nominal minggu yang dipilih, lalu kirim bukti pembayaran di formulir bawah.</p>
+                    <div class="bg-white rounded-xl p-3 flex items-center justify-center min-h-[200px]">
+                        <img id="susp-qris-img" class="hidden w-full max-w-[280px] h-auto object-contain" alt="QRIS Pembayaran">
+                        <p id="susp-qris-empty" class="text-xs text-slate-500 text-center font-medium">QRIS belum tersedia. Silakan hubungi Admin.</p>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3">Atas Nama:</p>
+                    <p class="text-xs font-bold text-white uppercase tracking-wide">PT ZHEDVANOIS CREATIVE AGENCY</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <h3 class="font-extrabold text-slate-900 text-sm mb-3">Tagihan Mingguan</h3>
+                    <div id="susp-weeks" class="space-y-2"></div>
+                </div>
+
+                <form id="susp-form" onsubmit="submitSuspPay(event)" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                    <h3 class="font-extrabold text-slate-900 text-sm">Kirim Bukti Setoran</h3>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Minggu (Senin)</label>
+                        <select id="susp-week-select" onchange="updateSuspAmount()" class="w-full bg-slate-50 text-xs font-bold px-4 py-3 rounded-xl border border-slate-300"></select>
+                    </div>
+                    <div id="susp-amount-view" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600"></div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Catatan / Referensi Bukti Pembayaran</label>
+                        <input type="text" id="susp-notes" required placeholder="Nomor referensi / link bukti pembayaran QRIS" class="w-full text-xs font-medium px-4 py-3 rounded-xl border border-slate-300">
+                    </div>
+                    <button type="submit" id="btn-susp-pay" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
+                        <span>Kirim Bukti Setoran</span><i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <h3 class="font-extrabold text-slate-900 text-sm mb-3">Riwayat Setoran</h3>
+                    <div id="susp-history" class="space-y-2"></div>
                 </div>
             </section>
 
@@ -1957,6 +2036,15 @@ lucide.createIcons();
                             <p class="text-[11px] text-slate-500 mt-1 leading-snug">Buka dashboard toko topup</p>
                         </div>
                     </button>
+                    <button type="button" id="admin-tab-btn-setoran" onclick="switchAdminTab('setoran')" class="admin-card group relative text-left bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col gap-3 transition">
+                        <div class="admin-card-icon w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:#ffe4e6;color:#be123c">
+                            <i data-lucide="ban" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">Akun Suspend & Setoran</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-snug">Kelola akun suspend & verifikasi setoran mingguan</p>
+                        </div>
+                    </button>
                 </div>
 
                 <!-- Bar kembali ke menu kartu (tampil saat sebuah menu dibuka) -->
@@ -2668,6 +2756,30 @@ lucide.createIcons();
                         </table>
                     </div>
                 </div>
+                <div id="admin-subtab-setoran" class="hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-base">Akun Tersuspend</h3>
+                            <p class="text-xs text-slate-500 mt-1">Setoran Rp 100.000 tiap Senin, denda 30% per hari keterlambatan. Untuk menyuspend akun, buka menu Daftar Member lalu klik tombol Suspend.</p>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-500"><tr><th class="p-3">Member</th><th class="p-3">Sejak</th><th class="p-3">Alasan</th><th class="p-3">Tunggakan Saat Ini</th><th class="p-3 text-center">Aksi</th></tr></thead>
+                                <tbody id="admin-susp-list-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+                        <h3 class="font-extrabold text-slate-900 text-base">Verifikasi Setoran Mingguan</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 text-[10px] uppercase font-bold text-slate-500"><tr><th class="p-3">Dikirim</th><th class="p-3">Member</th><th class="p-3">Minggu</th><th class="p-3">Setoran</th><th class="p-3">Denda</th><th class="p-3">Total</th><th class="p-3">Catatan</th><th class="p-3">Status</th><th class="p-3 text-center">Aksi</th></tr></thead>
+                                <tbody id="admin-setoran-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="admin-subtab-tokotopup" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="p-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100">
                         <div>
@@ -2767,6 +2879,7 @@ lucide.createIcons();
                         <label class="block font-bold text-slate-700 mb-1">Role Akun</label>
                         <select id="edit-mem-role" class="w-full p-2.5 bg-slate-50 border rounded-xl font-medium">
                             <option value="member">Member</option>
+                            <option value="contract">Contract (Terverifikasi)</option>
                             <option value="ops">Ops</option>
                             <option value="admin">Administrator</option>
                         </select>
@@ -3541,13 +3654,16 @@ lucide.createIcons();
         /* 2. UI NAVIGATION & ROUTING                                        */
         /* ----------------------------------------------------------------- */
         window.showAppSection = (pageId) => {
+            // Akun suspend hanya boleh berada di halaman Pembayaran
+            const __sr = window.suspRedirect && window.suspRedirect(pageId);
+            if (__sr) { pageId = __sr; if (location.hash !== '#' + __sr) history.replaceState(null, '', '#' + __sr); }
             // Tautan karya: #karya/ID membuka detail karya
             let karyaId = null;
             if (typeof pageId === 'string' && pageId.startsWith('karya/')) {
                 try { karyaId = decodeURIComponent(pageId.slice(6)); } catch (e) { karyaId = pageId.slice(6); }
                 pageId = 'karyadetail';
             }
-            const sections = ['beranda', 'trackermisi', 'analitik', 'riwayat', 'transaksi', 'ecomerce', 'affiliate', 'riwayatbeli', 'topup', 'bantuan', 'aboutus', 'akun', 'absen', 'laporankunjungan', 'idcard', 'ruangbaca', 'admin'];
+            const sections = ['beranda', 'trackermisi', 'analitik', 'riwayat', 'transaksi', 'ecomerce', 'affiliate', 'riwayatbeli', 'topup', 'bantuan', 'aboutus', 'akun', 'absen', 'laporankunjungan', 'idcard', 'ruangbaca', 'pembayaran', 'admin'];
             const target = sections.includes(pageId) ? pageId : 'beranda';
 
             // Protect Admin Page (izinkan role admin & ops)
@@ -3571,6 +3687,7 @@ lucide.createIcons();
             if (target === 'akun') refreshAkunHome();
             if (target === 'karya') renderKaryaPage();
             if (target === 'idcard' && window.renderIdCard) window.renderIdCard();
+            if (target === 'pembayaran' && window.renderSuspPay) window.renderSuspPay();
             if (target === 'karyadetail') renderKaryaDetail(karyaId);
             if (target === 'absen') window.startAbsenMedia(); else window.stopAbsenMedia();
             if (target === 'laporankunjungan') window.startLapMedia(); else window.stopLapMedia();
@@ -3641,6 +3758,7 @@ lucide.createIcons();
             document.getElementById('menu-user-email').textContent = u.email || '-';
             document.getElementById('menu-user-role').textContent = u.role || 'member';
             document.getElementById('user-role-badge').textContent = u.role || 'member';
+            if (window.applyRoleUI) window.applyRoleUI();
 
             document.getElementById('info-nik').textContent = u.nik || '-';
             document.getElementById('info-wa').textContent = u.wa || '-';
@@ -3690,6 +3808,7 @@ lucide.createIcons();
             setupKaryaListeners();
             setupAttendanceListeners();
             setupVisitListeners();
+            setupSuspensionListeners();
 
             // Realtime QRIS Deposit (diunggah Admin -> tampil di halaman Deposit member & preview Admin)
             onSnapshot(doc(SETTINGS_COL, 'deposit_qris'), (snap) => {
@@ -3725,6 +3844,7 @@ lucide.createIcons();
                         document.getElementById('info-level').textContent = `Level ${window.currentUserProfile.level || 1}`;
                         document.getElementById('info-pinalti').textContent = window.currentUserProfile.pinaltyPoin || 0;
                         renderAffSaldo();
+                        if (window.applyRoleUI) window.applyRoleUI();
                     }
                 }, (err) => console.error("Error balance:", err));
             }
@@ -4207,9 +4327,10 @@ lucide.createIcons();
         /* 5. ADMIN PANEL CORE LOGIC & EDIT / HAPUS MASTER                   */
         /* ----------------------------------------------------------------- */
         window.switchAdminTab = (tab) => {
-            const tabs = ['visitors', 'members', 'missions', 'trackers', 'analytics', 'transactions', 'products', 'ads', 'announcements', 'bantuan', 'qris', 'affproducts', 'afforders', 'tokotopup', 'karya', 'absensi', 'laporan', 'kunjungan'];
+            const tabs = ['visitors', 'members', 'missions', 'trackers', 'analytics', 'transactions', 'products', 'ads', 'announcements', 'bantuan', 'qris', 'affproducts', 'afforders', 'tokotopup', 'karya', 'absensi', 'laporan', 'kunjungan', 'setoran'];
             // Role ops tidak boleh membuka Daftar Member
             if (tab === 'members' && window.currentUserProfile && window.currentUserProfile.role === 'ops') tab = null;
+            if (tab === 'setoran' && window.currentUserProfile?.role !== 'admin') tab = null;
 
             tabs.forEach(t => {
                 const view = document.getElementById(`admin-subtab-${t}`);
@@ -4240,6 +4361,7 @@ lucide.createIcons();
                 if (typeof resetKaryaForm === 'function' && !document.getElementById('karya-edit-id').value && !document.getElementById('karya-title').value) resetKaryaForm();
             }
             if (tab === 'laporan' && typeof renderAdminReport === 'function') renderAdminReport();
+            if (tab === 'setoran' && typeof window.renderAdminSetoran === 'function') window.renderAdminSetoran();
             if (tab === 'kunjungan' && typeof renderAdminVisits === 'function') renderAdminVisits();
             if (tab === 'absensi') {
                 const dEl = document.getElementById('admin-att-date');
@@ -4583,12 +4705,12 @@ lucide.createIcons();
                         <td class="p-3 font-bold text-indigo-700">Level ${u.level || 1}</td>
                         <td class="p-3 font-bold ${(u.pinaltyPoin || 0) > 0 ? 'text-rose-700' : 'text-slate-500'}">${u.pinaltyPoin || 0}</td>
                         <td class="p-3 uppercase font-bold text-[10px]">
-                            <span class="px-2 py-0.5 rounded ${u.role === 'admin' ? 'bg-amber-100 text-amber-800' : (u.role === 'ops' ? 'bg-blue-100 text-blue-800' : 'bg-slate-200 text-slate-800')}">${u.role || 'member'}</span>
+                            ${suspRoleCellHtml(u)}
                         </td>
                         <td class="p-3 text-slate-400 font-mono text-[10px]">${dateStr}</td>
                         <td class="p-3 text-center">
                             ${window.currentUserProfile?.role === 'admin'
-                                ? `<div class="flex items-center justify-center gap-1.5"><button onclick="openEditMemberModal('${u.uid}')" class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold shadow-sm transition">Edit Data</button><button onclick="handleDeleteMember('${u.uid}')" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold shadow-sm transition">Hapus</button></div>`
+                                ? `<div class="flex items-center justify-center gap-1.5"><button onclick="openEditMemberModal('${u.uid}')" class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold shadow-sm transition">Edit Data</button>${(u.role === 'admin' || u.role === 'ops') ? '' : `<button onclick="toggleSuspendMember('${u.uid}')" class="${u.suspended ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-amber-500 hover:bg-amber-600'} text-white px-3 py-1.5 rounded-lg text-[11px] font-bold shadow-sm transition">${u.suspended ? 'Aktifkan' : 'Suspend'}</button>`}<button onclick="handleDeleteMember('${u.uid}')" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold shadow-sm transition">Hapus</button></div>`
                                 : `<span class="text-slate-300 text-[10px] font-bold uppercase">Tidak Ada Akses</span>`}
                         </td>
                     </tr>
@@ -4735,6 +4857,7 @@ lucide.createIcons();
                 });
 
                 renderAdminMembersTable();
+                if (window.renderAdminSetoran && !document.getElementById('admin-subtab-setoran')?.classList.contains('hidden')) window.renderAdminSetoran();
                 renderVisitorAnalytics();
 
                 // Perbarui juga daftar checklist target laporan (jika sedang terbuka)
@@ -7215,6 +7338,333 @@ lucide.createIcons();
             const tbl = (k) => `<h2>${RP_TITLES[k]}</h2><table><thead><tr>${rep[k].head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rep[k].rows.map(r => `<tr>${r.map(c => `<td>${kEsc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
             w.document.write(`<html><head><title>Laporan ZHEDVANOIS</title><style>body{font-family:sans-serif;font-size:11px;padding:16px}table{border-collapse:collapse;width:100%;margin-bottom:16px}td,th{border:1px solid #999;padding:4px 6px;text-align:left}h1{font-size:16px}h2{font-size:13px;margin:14px 0 6px}</style></head><body><h1>Laporan PT ZHEDVANOIS CREATIVE AGENCY</h1><p>Periode: ${f} s/d ${t}</p>${Object.keys(RP_TITLES).map(tbl).join('')}</body></html>`);
             w.document.close(); w.focus(); w.print();
+        };
+
+
+        /* ================================================================= */
+        /* ROLE CONTRACT, SUSPEND AKUN & SETORAN MINGGUAN                     */
+        /* ================================================================= */
+        const SETORAN_COL = collection(db, 'artifacts', appId, 'public', 'data', 'suspension_payments');
+        const SUSP_WEEKLY = 100000;                    // setoran mingguan (Rp), jatuh tempo tiap Senin
+        const SUSP_FINE_PCT = 0.30;                    // denda per hari keterlambatan
+        const SUSP_FINE_DAY = SUSP_WEEKLY * SUSP_FINE_PCT;
+        const SUSP_DAY_MS = 86400000;
+        window.mySetoran = [];
+        window.allSetoran = [];
+        let suspUnsubMine = null, suspUnsubAll = null;
+
+        const suspIsStaff = (u) => ['admin', 'ops'].includes(u?.role);
+        window.isSuspended = (u) => !!u && u.suspended === true && !suspIsStaff(u);
+
+        const suspKey = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d instanceof Date ? d : new Date(d));
+        const suspKeyMs = (k) => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+        const suspMsKey = (ms) => new Date(ms).toISOString().slice(0, 10);
+        const suspKeyLabel = (k) => new Date(suspKeyMs(k)).toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+        const suspDateLabel = (iso) => iso ? new Date(iso).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }) : '-';
+
+        function suspRoleCellHtml(u) {
+            const r = u.role || 'member';
+            const cls = r === 'admin' ? 'bg-amber-100 text-amber-800' : r === 'ops' ? 'bg-blue-100 text-blue-800' : r === 'contract' ? 'bg-sky-100 text-sky-800' : 'bg-slate-200 text-slate-800';
+            const check = r === 'contract' ? ' <i class="fa-solid fa-circle-check text-blue-600"></i>' : '';
+            const sus = (u.suspended && r !== 'admin' && r !== 'ops') ? '<br><span class="inline-block mt-1 px-2 py-0.5 rounded bg-rose-600 text-white">SUSPEND</span>' : '';
+            return `<span class="px-2 py-0.5 rounded ${cls}">${kEsc(r)}${check}</span>${sus}`;
+        }
+
+        /* Hitung tagihan: Senin pertama pada/setelah tanggal suspend, sampai Senin berikutnya */
+        function suspBill(u, pays) {
+            const todayMs = suspKeyMs(suspKey(new Date()));
+            let t = suspKeyMs(suspKey(u.suspendedAt || new Date()));
+            while (new Date(t).getUTCDay() !== 1) t += SUSP_DAY_MS;
+            const since = u.suspendedAt ? new Date(u.suspendedAt).getTime() - 60000 : 0;
+            const mine = (pays || []).filter(p => p.userId === u.uid && new Date(p.createdAt || 0).getTime() >= since);
+            const weeks = [];
+            for (let ms = t; ; ms += 7 * SUSP_DAY_MS) {
+                const key = suspMsKey(ms);
+                const upcoming = ms > todayMs;
+                const daysLate = ms < todayMs ? Math.round((todayMs - ms) / SUSP_DAY_MS) : 0;
+                const fine = daysLate * SUSP_FINE_DAY;
+                const ps = mine.filter(p => p.weekKey === key);
+                const paid = ps.find(p => p.status === 'approved');
+                const pending = ps.find(p => p.status === 'pending');
+                const state = paid ? 'paid' : pending ? 'pending' : upcoming ? 'upcoming' : (daysLate > 0 ? 'late' : 'due');
+                weeks.push({ key, upcoming, daysLate, fine, total: SUSP_WEEKLY + fine, state, paid, pending });
+                if (upcoming) break;
+            }
+            const owing = weeks.filter(w => w.state === 'due' || w.state === 'late');
+            return { weeks, owing, owingTotal: owing.reduce((a, w) => a + w.total, 0), owingFine: owing.reduce((a, w) => a + w.fine, 0) };
+        }
+
+        /* ---------- UI role, tanda verifikasi, pembatasan menu ---------- */
+        window.applyRoleUI = () => {
+            const u = window.currentUserProfile; if (!u) return;
+            const role = u.role || 'member';
+            const isC = role === 'contract';
+            ['menu-user-role', 'user-role-badge'].forEach(id => {
+                const el = document.getElementById(id); if (!el) return;
+                if (isC) {
+                    el.innerHTML = 'Contract <i class="fa-solid fa-circle-check" style="color:#2563eb"></i>';
+                    el.style.background = '#dbeafe'; el.style.color = '#1e40af';
+                } else {
+                    el.textContent = role; el.style.background = ''; el.style.color = '';
+                }
+            });
+            document.body.classList.toggle('role-contract', isC);
+
+            const sus = window.isSuspended(u);
+            const nav = document.getElementById('side-nav');
+            if (nav) Array.from(nav.children).forEach(ch => {
+                if (ch.id === 'nav-link-pembayaran') ch.style.display = sus ? 'flex' : 'none';
+                else ch.style.display = sus ? 'none' : '';
+            });
+            const cart = document.getElementById('header-cart-btn');
+            if (cart) cart.style.display = sus ? 'none' : '';
+            const setoranCard = document.getElementById('admin-tab-btn-setoran');
+            if (setoranCard) setoranCard.style.display = role === 'admin' ? '' : 'none';
+
+            const secPay = document.getElementById('sec-pembayaran');
+            const payVisible = secPay && !secPay.classList.contains('hidden');
+            if (sus && !payVisible) window.showAppSection('pembayaran');
+            else if (!sus && payVisible) window.showAppSection('beranda');
+            else if (sus && payVisible) window.renderSuspPay();
+        };
+
+        window.suspRedirect = (pageId) => {
+            const u = window.currentUserProfile; if (!u) return null;
+            if (window.isSuspended(u)) return 'pembayaran';
+            if (pageId === 'pembayaran') return 'beranda';
+            return null;
+        };
+
+        /* ---------- Listener Firestore ---------- */
+        function setupSuspensionListeners() {
+            const u = window.currentUserProfile; if (!u) return;
+            if (suspUnsubMine) { suspUnsubMine(); suspUnsubMine = null; }
+            if (suspUnsubAll) { suspUnsubAll(); suspUnsubAll = null; }
+            window.mySetoran = []; window.allSetoran = [];
+            suspUnsubMine = onSnapshot(query(SETORAN_COL, where('userId', '==', u.uid)), (snap) => {
+                window.mySetoran = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                const sp = document.getElementById('sec-pembayaran');
+                if (sp && !sp.classList.contains('hidden')) window.renderSuspPay();
+            }, (err) => console.error('Error setoran:', err));
+            if (u.role === 'admin') {
+                suspUnsubAll = onSnapshot(SETORAN_COL, (snap) => {
+                    window.allSetoran = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    const st = document.getElementById('admin-subtab-setoran');
+                    if (st && !st.classList.contains('hidden')) window.renderAdminSetoran();
+                }, (err) => console.error('Error setoran admin:', err));
+            }
+        }
+
+        /* ---------- Halaman Pembayaran (member tersuspend) ---------- */
+        const SUSP_STATE = {
+            paid:     { label: 'Lunas', cls: 'bg-emerald-100 text-emerald-800' },
+            pending:  { label: 'Menunggu verifikasi', cls: 'bg-amber-100 text-amber-800' },
+            late:     { label: 'Terlambat', cls: 'bg-rose-100 text-rose-800' },
+            due:      { label: 'Jatuh tempo hari ini', cls: 'bg-orange-100 text-orange-800' },
+            upcoming: { label: 'Berikutnya', cls: 'bg-slate-100 text-slate-700' }
+        };
+
+        window.renderSuspQris = () => {
+            const data = window.depositQrisData;
+            const img = document.getElementById('susp-qris-img'), empty = document.getElementById('susp-qris-empty');
+            if (img) { if (data) { img.src = data; img.classList.remove('hidden'); } else { img.removeAttribute('src'); img.classList.add('hidden'); } }
+            if (empty) empty.classList.toggle('hidden', !!data);
+        };
+        const suspPrevQris = window.renderDepositQris;
+        window.renderDepositQris = () => { if (typeof suspPrevQris === 'function') suspPrevQris(); window.renderSuspQris(); };
+
+        window.renderSuspPay = () => {
+            const u = window.currentUserProfile;
+            if (!u || !document.getElementById('susp-weeks')) return;
+            const bill = suspBill(u, window.mySetoran);
+            window.__suspBill = bill;
+
+            const info = document.getElementById('susp-info');
+            if (info) info.textContent = `Disuspend sejak ${suspDateLabel(u.suspendedAt)}` + (u.suspendReason ? ` · Alasan: ${u.suspendReason}` : '');
+
+            document.getElementById('susp-summary').innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Tagihan Jatuh Tempo</p>
+                    <p class="text-lg font-black ${bill.owingTotal > 0 ? 'text-rose-700' : 'text-emerald-700'} mt-1">${formatRupiah(bill.owingTotal)}</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${bill.owing.length} minggu belum dibayar</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Total Denda</p>
+                    <p class="text-lg font-black ${bill.owingFine > 0 ? 'text-rose-700' : 'text-slate-900'} mt-1">${formatRupiah(bill.owingFine)}</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">30% / hari keterlambatan</p>
+                </div>`;
+
+            document.getElementById('susp-weeks').innerHTML = bill.weeks.slice().reverse().map(w => {
+                const st = SUSP_STATE[w.state];
+                const detail = w.state === 'paid' ? `Dibayar ${formatRupiah(w.paid.amount)}`
+                    : w.state === 'pending' ? `Bukti terkirim · ${formatRupiah(w.pending.amount)}`
+                    : w.state === 'late' ? `Setoran ${formatRupiah(SUSP_WEEKLY)} + denda ${formatRupiah(w.fine)} (${w.daysLate} hari) = <b>${formatRupiah(w.total)}</b>`
+                    : `Setoran ${formatRupiah(SUSP_WEEKLY)}`;
+                const payable = ['due', 'late', 'upcoming'].includes(w.state);
+                return `<div class="flex items-center justify-between gap-3 border border-slate-200 rounded-xl p-3">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-slate-900">${suspKeyLabel(w.key)}</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">${detail}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${st.cls}">${st.label}</span>
+                        ${payable ? `<button type="button" onclick="pickSuspWeek('${w.key}')" class="bg-slate-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">Bayar</button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+
+            // Pilihan minggu di formulir (pertahankan pilihan saat data berubah)
+            const sel = document.getElementById('susp-week-select');
+            const prev = sel.value;
+            const opts = bill.weeks.filter(w => ['due', 'late', 'upcoming'].includes(w.state));
+            sel.innerHTML = opts.length
+                ? opts.map(w => `<option value="${w.key}">${suspKeyLabel(w.key)} — ${formatRupiah(w.total)}</option>`).join('')
+                : '<option value="">Tidak ada tagihan yang perlu dibayar</option>';
+            if (opts.some(w => w.key === prev)) sel.value = prev;
+            document.getElementById('btn-susp-pay').disabled = !opts.length;
+            window.updateSuspAmount();
+
+            // Riwayat
+            const hist = (window.mySetoran || []).filter(p => new Date(p.createdAt || 0).getTime() >= (u.suspendedAt ? new Date(u.suspendedAt).getTime() - 60000 : 0))
+                .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+            document.getElementById('susp-history').innerHTML = hist.length ? hist.map(p => {
+                const cls = p.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : p.status === 'rejected' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800';
+                const lbl = p.status === 'approved' ? 'Disetujui' : p.status === 'rejected' ? 'Ditolak' : 'Menunggu';
+                return `<div class="flex items-center justify-between gap-3 border border-slate-200 rounded-xl p-3">
+                    <div class="min-w-0"><p class="text-xs font-bold text-slate-900">${formatRupiah(p.amount)} · Senin ${kEsc(p.weekKey)}</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5 truncate">${kEsc(p.notes || '-')}</p></div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase shrink-0 ${cls}">${lbl}</span></div>`;
+            }).join('') : '<p class="text-xs text-slate-400">Belum ada setoran yang dikirim.</p>';
+
+            window.renderSuspQris();
+        };
+
+        window.pickSuspWeek = (key) => {
+            const sel = document.getElementById('susp-week-select');
+            sel.value = key; window.updateSuspAmount();
+            document.getElementById('susp-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        window.updateSuspAmount = () => {
+            const view = document.getElementById('susp-amount-view'); if (!view) return;
+            const bill = window.__suspBill;
+            const w = bill && bill.weeks.find(x => x.key === document.getElementById('susp-week-select').value);
+            view.innerHTML = w
+                ? `Setoran <b>${formatRupiah(SUSP_WEEKLY)}</b>${w.fine ? ` + denda <b>${formatRupiah(w.fine)}</b> (${w.daysLate} hari)` : ''}<br>Total yang harus dibayar: <b class="text-slate-900 text-sm">${formatRupiah(w.total)}</b>`
+                : 'Tidak ada tagihan yang perlu dibayar saat ini.';
+        };
+
+        window.submitSuspPay = async (e) => {
+            e.preventDefault();
+            const u = window.currentUserProfile;
+            if (!u || !window.isSuspended(u)) return;
+            const bill = suspBill(u, window.mySetoran);
+            const key = document.getElementById('susp-week-select').value;
+            const w = bill.weeks.find(x => x.key === key && ['due', 'late', 'upcoming'].includes(x.state));
+            if (!w) { window.showToast('Minggu tidak valid atau sudah dibayar.'); window.renderSuspPay(); return; }
+            const notes = document.getElementById('susp-notes').value.trim();
+            const btn = document.getElementById('btn-susp-pay');
+            btn.disabled = true;
+            try {
+                await addDoc(SETORAN_COL, {
+                    userId: u.uid, username: u.email, userNama: u.nama || '',
+                    weekKey: key, baseAmount: SUSP_WEEKLY, daysLate: w.daysLate, fine: w.fine, amount: w.total,
+                    notes, status: 'pending', createdAt: new Date().toISOString()
+                });
+                window.showToast('Bukti setoran terkirim. Menunggu verifikasi Admin.');
+                document.getElementById('susp-notes').value = '';
+                window.sendEmailNotification({
+                    to_email: u.email,
+                    subject: 'Bukti setoran mingguan diterima (PENDING)',
+                    message: `Halo ${u.nama},\n\nBukti setoran minggu ${key} sebesar ${formatRupiah(w.total)} telah kami terima dan menunggu verifikasi Admin ZHEDVANOIS.\n\nTerima kasih.`
+                });
+            } catch (err) {
+                console.error(err);
+                window.showToast('Gagal mengirim. Pastikan aturan Firestore mengizinkan koleksi suspension_payments.');
+            } finally {
+                btn.disabled = false;
+                window.renderSuspPay();
+            }
+        };
+
+        /* ---------- Admin: suspend / aktifkan akun ---------- */
+        window.toggleSuspendMember = async (uid) => {
+            const me = window.currentUserProfile;
+            if (me?.role !== 'admin') { window.showToast('Akses ditolak! Hanya Admin yang dapat menyuspend akun.'); return; }
+            const u = (window.allMembersMap || {})[uid]; if (!u) return;
+            if (suspIsStaff(u)) { window.showToast('Akun Admin/Ops tidak dapat disuspend.'); return; }
+            const iso = new Date().toISOString();
+            try {
+                if (u.suspended) {
+                    if (!confirm(`Aktifkan kembali akun ${u.nama || u.email}?`)) return;
+                    await updateDoc(doc(USERS_COL, uid), { suspended: false, suspendedAt: null, suspendReason: '', unsuspendedAt: iso });
+                    window.showToast('Akun diaktifkan kembali.');
+                    window.sendEmailNotification({ to_email: u.email, subject: 'Akun Anda telah diaktifkan kembali', message: `Halo ${u.nama},\n\nSuspend akun Anda telah dicabut oleh Admin. Anda dapat menggunakan portal seperti biasa.\n\nTerima kasih.` });
+                } else {
+                    if (!confirm(`Suspend akun ${u.nama || u.email}?\n\nAkun hanya dapat membuka menu Pembayaran dan wajib setoran Rp 100.000 tiap Senin (denda 30% per hari keterlambatan).`)) return;
+                    const reason = prompt('Alasan suspend (opsional):', '');
+                    if (reason === null) return;
+                    await updateDoc(doc(USERS_COL, uid), { suspended: true, suspendedAt: iso, suspendedBy: me.email || '', suspendReason: reason.trim() });
+                    window.showToast('Akun berhasil disuspend.');
+                    window.sendEmailNotification({ to_email: u.email, subject: 'Akun Anda disuspend', message: `Halo ${u.nama},\n\nAkun Anda disuspend oleh Admin${reason.trim() ? ` dengan alasan: ${reason.trim()}` : ''}.\n\nAnda wajib melakukan setoran mingguan Rp 100.000 setiap hari Senin. Keterlambatan dikenakan denda 30% per hari. Silakan buka menu Pembayaran di portal.\n\nTerima kasih.` });
+                }
+            } catch (err) { console.error(err); window.showToast('Gagal memperbarui status akun.'); }
+        };
+
+        /* ---------- Admin: tab Akun Suspend & Setoran ---------- */
+        window.renderAdminSetoran = () => {
+            const body1 = document.getElementById('admin-susp-list-body'), body2 = document.getElementById('admin-setoran-body');
+            if (!body1 || !body2) return;
+            const members = Object.values(window.allMembersMap || {});
+            const sus = members.filter(m => m.suspended && !suspIsStaff(m));
+            body1.innerHTML = sus.length ? sus.map(m => {
+                const b = suspBill(m, window.allSetoran);
+                return `<tr class="border-b border-slate-100 text-xs">
+                    <td class="p-3 font-bold text-slate-900">${kEsc(m.nama || '-')}<br><span class="font-normal text-slate-400 text-[11px]">${kEsc(m.email)}</span></td>
+                    <td class="p-3 text-slate-700">${suspDateLabel(m.suspendedAt)}</td>
+                    <td class="p-3 text-slate-700">${kEsc(m.suspendReason || '-')}</td>
+                    <td class="p-3 font-extrabold ${b.owingTotal > 0 ? 'text-rose-700' : 'text-emerald-700'}">${b.owingTotal > 0 ? formatRupiah(b.owingTotal) : 'Lunas'}${b.owingFine ? `<br><span class="font-normal text-[11px] text-rose-500">termasuk denda ${formatRupiah(b.owingFine)}</span>` : ''}</td>
+                    <td class="p-3 text-center"><button onclick="toggleSuspendMember('${m.uid}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">Aktifkan</button></td>
+                </tr>`;
+            }).join('') : '<tr><td colspan="5" class="p-4 text-center text-xs text-slate-400">Tidak ada akun yang sedang disuspend.</td></tr>';
+
+            const list = (window.allSetoran || []).slice().sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+            body2.innerHTML = list.length ? list.map(p => {
+                const cls = p.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : p.status === 'rejected' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800';
+                const lbl = p.status === 'approved' ? 'Disetujui' : p.status === 'rejected' ? 'Ditolak' : 'Menunggu';
+                const acts = p.status === 'pending'
+                    ? `<div class="flex gap-1.5 justify-center"><button onclick="reviewSetoran('${p.id}','approved')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">Setujui</button><button onclick="reviewSetoran('${p.id}','rejected')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">Tolak</button></div>`
+                    : '<span class="text-slate-300 text-[10px]">-</span>';
+                return `<tr class="border-b border-slate-100 text-xs">
+                    <td class="p-3 text-slate-500 text-[11px]">${suspDateLabel(p.createdAt)}</td>
+                    <td class="p-3 font-bold text-slate-900">${kEsc(p.userNama || p.username || '-')}</td>
+                    <td class="p-3 text-slate-700">Senin ${kEsc(p.weekKey)}</td>
+                    <td class="p-3">${formatRupiah(p.baseAmount)}</td>
+                    <td class="p-3 ${p.fine ? 'text-rose-700 font-bold' : ''}">${formatRupiah(p.fine || 0)}${p.daysLate ? `<br><span class="text-[10px] font-normal">${p.daysLate} hari</span>` : ''}</td>
+                    <td class="p-3 font-extrabold text-slate-900">${formatRupiah(p.amount)}</td>
+                    <td class="p-3 text-slate-600 max-w-[180px] truncate" title="${kEsc(p.notes || '')}">${kEsc(p.notes || '-')}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${cls}">${lbl}</span></td>
+                    <td class="p-3 text-center">${acts}</td>
+                </tr>`;
+            }).join('') : '<tr><td colspan="9" class="p-4 text-center text-xs text-slate-400">Belum ada setoran masuk.</td></tr>';
+        };
+
+        window.reviewSetoran = async (id, status) => {
+            const me = window.currentUserProfile;
+            if (me?.role !== 'admin') { window.showToast('Akses ditolak! Hanya Admin yang dapat memverifikasi setoran.'); return; }
+            const p = (window.allSetoran || []).find(x => x.id === id); if (!p) return;
+            if (status === 'rejected' && !confirm('Tolak setoran ini?')) return;
+            try {
+                await updateDoc(doc(SETORAN_COL, id), { status, reviewedAt: new Date().toISOString(), reviewedBy: me.email || '' });
+                window.showToast(status === 'approved' ? 'Setoran disetujui.' : 'Setoran ditolak.');
+                window.sendEmailNotification({
+                    to_email: p.username,
+                    subject: status === 'approved' ? 'Setoran mingguan Anda DISETUJUI' : 'Setoran mingguan Anda DITOLAK',
+                    message: status === 'approved'
+                        ? `Halo ${p.userNama},\n\nSetoran minggu ${p.weekKey} sebesar ${formatRupiah(p.amount)} telah DISETUJUI oleh Admin.\n\nTerima kasih.`
+                        : `Halo ${p.userNama},\n\nMohon maaf, setoran minggu ${p.weekKey} sebesar ${formatRupiah(p.amount)} ditolak oleh Admin. Silakan kirim ulang bukti pembayaran yang valid.\n\nTerima kasih.`
+                });
+            } catch (err) { console.error(err); window.showToast('Gagal memperbarui status setoran.'); }
         };
 
     </script>
