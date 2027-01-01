@@ -1,6 +1,8 @@
 self.addEventListener('push', e => {
-  e.waitUntil(self.registration.showNotification('Transaksi berhasil', {
-    body: 'Pengajuan Anda sudah disetujui Admin. Ketuk untuk melihat.',
+  let m = {};
+  try { m = e.data.json(); } catch (x) {}
+  e.waitUntil(self.registration.showNotification(m.title || 'ZHEDVANOIS', {
+    body: m.body || 'Ada pemberitahuan baru.', tag: m.tag,
     icon: 'logo.png', badge: 'logo.png', vibrate: [200, 100, 200]
   }));
 });
