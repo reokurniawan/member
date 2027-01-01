@@ -1,3 +1,4 @@
+importScripts('sw-push.js');
 /* Service Worker ZHEDVANOIS - aman untuk Firebase (data akun tidak di-cache) */
 const VERSION = 'v1';
 const SHELL = `zhed-shell-${VERSION}`;
