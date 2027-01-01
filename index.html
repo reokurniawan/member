@@ -317,6 +317,15 @@
         }
         body.role-contract #idc-nama::after { color: #93c5fd; }
     </style>
+<style>
+/* iOS PWA: beri ruang untuk status bar / notch */
+#view-auth.landing{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+#land-frame{height:calc(100vh - env(safe-area-inset-top,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important}
+#view-app>header{padding-top:env(safe-area-inset-top,0px)}
+#side-menu{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#auth-modal,div[id$="-modal"]{padding-top:calc(1rem + env(safe-area-inset-top,0px));padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+#notif-panel{top:calc(4rem + env(safe-area-inset-top,0px))}
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-slate-900 selection:text-white">
 
@@ -827,6 +836,12 @@ lucide.createIcons();
                     <button id="header-cart-btn" onclick="openCartModal()" class="relative p-2.5 text-slate-800 hover:bg-slate-100 rounded-full transition focus:outline-none flex items-center justify-center" title="Keranjang Belanja">
                         <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                         <span id="cart-badge" class="absolute top-1 right-1 inline-flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white bg-slate-900 rounded-full hidden">0</span>
+                    </button>
+
+                    <!-- Tombol Notifikasi -->
+                    <button type="button" onclick="txNotif.toggle()" class="relative p-2.5 text-slate-800 hover:bg-slate-100 rounded-full transition flex items-center justify-center" aria-label="Notifikasi">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span id="notif-badge" class="hidden absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold leading-4 text-center"></span>
                     </button>
 
                     <!-- Tombol Hamburger Menu Sidebar -->
@@ -4028,6 +4043,8 @@ lucide.createIcons();
                     }
                 }
 
+                if (window.txNotif) window.txNotif.sync();
+
                 // Render ke Admin Subtab Jika Admin
                 if (['admin','ops'].includes(window.currentUserProfile?.role)) {
                     renderAdminTxList();
@@ -5523,6 +5540,12 @@ lucide.createIcons();
             }
         };
 
+        window.savePushSub = async (endpoint) => {
+            const u = window.currentUserProfile;
+            const subs = [...(u.pushSubs || []).filter(x => x !== endpoint), endpoint].slice(-5);
+            await updateDoc(doc(USERS_COL, u.uid), { pushSubs: subs });
+        };
+
         window.approveTransaction = async (txId, userId, type, amount) => {
             const uDoc = await getDoc(doc(USERS_COL, userId));
             if (uDoc.exists()) {
@@ -5530,8 +5553,9 @@ lucide.createIcons();
                 const currentBalance = uData.saldo || 0;
                 const newBalance = type === 'DEPOSIT' ? currentBalance + amount : Math.max(0, currentBalance - amount);
                 await updateDoc(doc(USERS_COL, userId), { saldo: newBalance });
-                await updateDoc(doc(TX_COL, txId), { status: 'approved' });
+                await updateDoc(doc(TX_COL, txId), { status: 'approved', processedAt: new Date().toISOString() });
                 window.showToast(`Transaksi ${type} disetujui!`);
+                window.txNotif.push(uData.pushSubs, await auth.currentUser.getIdToken());
 
                 window.sendEmailNotification({
                     to_email: uData.email,
@@ -5543,7 +5567,7 @@ lucide.createIcons();
 
         window.rejectTransaction = async (txId) => {
             const tx = window.allTxMap[txId];
-            await updateDoc(doc(TX_COL, txId), { status: 'rejected' });
+            await updateDoc(doc(TX_COL, txId), { status: 'rejected', processedAt: new Date().toISOString() });
             window.showToast("Transaksi ditolak.");
 
             if (tx) {
@@ -5606,7 +5630,8 @@ lucide.createIcons();
                 type: newType,
                 amount: newAmount,
                 details: document.getElementById('edit-tx-details').value.trim(),
-                status: newStatus
+                status: newStatus,
+                ...(window.allTxMap[txId]?.status !== newStatus && { processedAt: new Date().toISOString() })
             });
 
             window.showToast("Data transaksi berhasil diperbarui!");
@@ -7843,6 +7868,124 @@ lucide.createIcons();
         }
     })();
     </script>
+    <!-- ===== Notifikasi Transaksi ===== -->
+    <div id="notif-panel" class="hidden fixed right-3 top-16 z-[110] w-[min(92vw,360px)] bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+            <strong class="text-sm text-slate-900">Notifikasi</strong>
+            <button type="button" id="notif-allow" onclick="txNotif.allow()" class="text-xs font-bold text-blue-600">Aktifkan notifikasi HP</button>
+        </div>
+        <div id="notif-list" class="max-h-[60vh] overflow-y-auto"></div>
+    </div>
+    <script>
+    window.txNotif = (function(){
+        var PUSH_URL = 'ISI_URL_WORKER_ANDA'; // contoh: https://notif-zhed.namaakun.workers.dev
+        var VAPID = 'BEOIV9oCeyHeP9pBRXuFBBG5IHeLf8PA5IgEjZf-PNIPWX9OGh5U25ICYTbsFVoKxqKRz00hTexHgHlisi5tErs';
+        var tersimpan = '';
+        function daftarHP(){
+            var u = window.currentUserProfile;
+            if (!u || tersimpan === u.uid || !('PushManager' in window) || Notification.permission !== 'granted') return;
+            tersimpan = u.uid;
+            var key = Uint8Array.from(atob(VAPID.replace(/-/g,'+').replace(/_/g,'/')), function(c){ return c.charCodeAt(0); });
+            navigator.serviceWorker.ready.then(function(r){
+                return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+            }).then(function(sub){ return window.savePushSub(sub.endpoint); })
+              .catch(function(e){ tersimpan = ''; console.warn('Daftar push gagal:', e); });
+        }
+        var $ = function(id){ return document.getElementById(id); };
+        function esc(v){ return String(v == null ? '' : v).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+        function get(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch(e){ return []; } }
+        function put(k,v){ try { localStorage.setItem(k, JSON.stringify(v.slice(-300))); } catch(e){} }
+        function me(){ return window.currentUserProfile; }
+
+        function items(){
+            var u = me(); if (!u) return [];
+            var staff = u.role === 'admin' || u.role === 'ops', out = [];
+            Object.values(window.allTxMap || {}).forEach(function(t){
+                var jenis = t.type === 'DEPOSIT' ? 'Deposit' : 'Withdraw';
+                var rp = 'Rp ' + Number(t.amount || 0).toLocaleString('id-ID');
+                if (t.userId === u.uid && t.processedAt && t.status !== 'pending') {
+                    var ok = t.status === 'approved';
+                    out.push({ key: t.id + ':' + t.status, at: t.processedAt,
+                        title: 'Transaksi ' + (ok ? 'berhasil' : 'ditolak'),
+                        body: jenis + ' ' + rp + (ok ? ' sudah disetujui Admin.' : ' ditolak Admin.') });
+                }
+                if (staff && t.status === 'pending') {
+                    out.push({ key: t.id + ':pending', at: t.createdAt,
+                        title: 'Pengajuan ' + jenis + ' baru',
+                        body: (t.userNama || 'Member') + ' mengajukan ' + rp + '.' });
+                }
+            });
+            return out.sort(function(a,b){ return new Date(b.at) - new Date(a.at); }).slice(0, 30);
+        }
+
+        function phone(n){
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+            if (tersimpan && n.title === 'Transaksi berhasil') return; // sudah dikirim lewat server push
+            var opt = { body: n.body, tag: n.key, icon: 'logo.png' };
+            var plain = function(){ try { new Notification(n.title, opt); } catch(e){} };
+            if (!navigator.serviceWorker) return plain();
+            navigator.serviceWorker.getRegistration().then(function(r){
+                if (r && r.showNotification) return r.showNotification(n.title, opt);
+                plain();
+            }).catch(plain);
+        }
+
+        function render(){
+            var u = me(); if (!u) return;
+            var list = items(), read = get('notif_read_' + u.uid);
+            var unread = list.filter(function(n){ return read.indexOf(n.key) < 0; }).length;
+            $('notif-badge').textContent = unread > 9 ? '9+' : unread;
+            $('notif-badge').classList.toggle('hidden', !unread);
+            $('notif-allow').classList.toggle('hidden', !('Notification' in window) || Notification.permission !== 'default');
+            $('notif-list').innerHTML = list.length ? list.map(function(n){
+                return '<div class="px-4 py-3 border-b border-slate-100 text-xs">' +
+                    '<p class="font-bold text-slate-900">' + esc(n.title) + '</p>' +
+                    '<p class="text-slate-600">' + esc(n.body) + '</p>' +
+                    '<p class="text-[10px] text-slate-400 mt-1">' + esc(new Date(n.at).toLocaleString('id-ID')) + '</p></div>';
+            }).join('') : '<p class="px-4 py-8 text-center text-xs text-slate-400">Belum ada notifikasi.</p>';
+        }
+
+        function markRead(){
+            var u = me(); if (!u) return;
+            var k = 'notif_read_' + u.uid, read = get(k);
+            items().forEach(function(n){ if (read.indexOf(n.key) < 0) read.push(n.key); });
+            put(k, read);
+        }
+
+        document.addEventListener('click', function(e){
+            if (!e.target.closest('#notif-panel, [aria-label="Notifikasi"]')) $('notif-panel').classList.add('hidden');
+        });
+
+        return {
+            sync: function(){
+                var u = me(); if (!u) return;
+                var k = 'notif_sent_' + u.uid, sent = get(k);
+                var baru = items().filter(function(n){ return sent.indexOf(n.key) < 0; });
+                if (baru.length) {
+                    put(k, sent.concat(baru.map(function(n){ return n.key; })));
+                    phone(baru[0]);
+                    if (window.showToast) window.showToast(baru[0].title + ': ' + baru[0].body);
+                }
+                render();
+                daftarHP();
+            },
+            push: function(subs, token){
+                if (!subs || !subs.length) return;
+                fetch(PUSH_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ subs: subs }) })
+                    .catch(function(e){ console.warn('Push gagal:', e); });
+            },
+            toggle: function(){
+                var p = $('notif-panel');
+                p.classList.toggle('hidden');
+                if (!p.classList.contains('hidden')) { render(); markRead(); $('notif-badge').classList.add('hidden'); }
+            },
+            allow: function(){
+                if ('Notification' in window) Notification.requestPermission().then(function(){ render(); daftarHP(); });
+            }
+        };
+    })();
+    </script>
+
     <script src="https://pusat-bantuan.reokurniawan343.workers.dev/widget.js" defer></script>
 </body>
 </html>
