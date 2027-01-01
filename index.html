@@ -4108,6 +4108,7 @@ lucide.createIcons();
                 snapshot.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
                 list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
                 window.__announcements = list;
+                if (window.txNotif) window.txNotif.sync();
 
                 // Banner lama di beranda dikosongkan (diganti pop up)
                 const container = document.getElementById('announcement-banner-container');
@@ -5401,13 +5402,18 @@ lucide.createIcons();
 
         window.handleAdminCreateAnnouncement = async (e) => {
             e.preventDefault();
-            await addDoc(ANNOUNCEMENTS_COL, {
+            const judul = document.getElementById('announcement-title').value.trim();
+            const isi = document.getElementById('announcement-msg').value.trim();
+            const ref = await addDoc(ANNOUNCEMENTS_COL, {
                 title: document.getElementById('announcement-title').value.trim(),
                 message: document.getElementById('announcement-msg').value.trim(),
                 type: document.getElementById('announcement-type').value,
                 createdAt: new Date().toISOString()
             });
             window.showToast("Pengumuman berhasil dibroadcast!");
+            const semua = await getDocs(USERS_COL);
+            const subs = semua.docs.map(d => d.data()).filter(u => u.role !== 'admin' && u.role !== 'ops').flatMap(u => u.pushSubs || []);
+            window.txNotif.push(subs, await auth.currentUser.getIdToken(), { title: judul.slice(0, 80), body: isi.slice(0, 300), tag: 'ann:' + ref.id });
             e.target.reset();
         };
 
@@ -5540,9 +5546,9 @@ lucide.createIcons();
             }
         };
 
-        window.savePushSub = async (endpoint) => {
+        window.savePushSub = async (sub) => {
             const u = window.currentUserProfile;
-            const subs = [...(u.pushSubs || []).filter(x => x !== endpoint), endpoint].slice(-5);
+            const subs = [...(u.pushSubs || []).filter(x => x && x.keys && x.endpoint !== sub.endpoint), sub].slice(-3);
             await updateDoc(doc(USERS_COL, u.uid), { pushSubs: subs });
         };
 
@@ -5555,7 +5561,7 @@ lucide.createIcons();
                 await updateDoc(doc(USERS_COL, userId), { saldo: newBalance });
                 await updateDoc(doc(TX_COL, txId), { status: 'approved', processedAt: new Date().toISOString() });
                 window.showToast(`Transaksi ${type} disetujui!`);
-                window.txNotif.push(uData.pushSubs, await auth.currentUser.getIdToken());
+                window.txNotif.push(uData.pushSubs, await auth.currentUser.getIdToken(), { title: `${type === 'DEPOSIT' ? 'Deposit' : 'Withdraw'} berhasil`, body: `${type === 'DEPOSIT' ? 'Deposit' : 'Withdraw'} ${formatRupiah(amount)} sudah disetujui Admin.`, tag: txId + ':approved' });
 
                 window.sendEmailNotification({
                     to_email: uData.email,
@@ -5569,6 +5575,11 @@ lucide.createIcons();
             const tx = window.allTxMap[txId];
             await updateDoc(doc(TX_COL, txId), { status: 'rejected', processedAt: new Date().toISOString() });
             window.showToast("Transaksi ditolak.");
+            if (tx) {
+                const m = (await getDoc(doc(USERS_COL, tx.userId))).data() || {};
+                const jenis = tx.type === 'DEPOSIT' ? 'Deposit' : 'Withdraw';
+                window.txNotif.push(m.pushSubs, await auth.currentUser.getIdToken(), { title: jenis + ' ditolak', body: `${jenis} ${formatRupiah(tx.amount)} ditolak Admin.`, tag: txId + ':rejected' });
+            }
 
             if (tx) {
                 window.sendEmailNotification({
@@ -5723,7 +5734,7 @@ lucide.createIcons();
                 details = document.getElementById('withdrawDestination').value;
             }
 
-            await addDoc(TX_COL, {
+            const refTx = await addDoc(TX_COL, {
                 userId: u.uid,
                 username: u.email,
                 userNama: u.nama,
@@ -5733,6 +5744,9 @@ lucide.createIcons();
             });
 
             window.showToast(`Pengajuan ${type} berhasil dikirim ke Admin!`);
+            getDocs(query(USERS_COL, where('role', 'in', ['admin', 'ops'])))
+                .then(async (snap) => window.txNotif.push(snap.docs.flatMap(d => d.data().pushSubs || []), await auth.currentUser.getIdToken(), { jenis: type, tag: refTx.id + ':pending' }, true))
+                .catch(err => console.warn('Push ke admin gagal:', err));
             e.target.reset();
 
             // Notifikasi Email: Status PENDING ke Member
@@ -7888,7 +7902,7 @@ lucide.createIcons();
             var key = Uint8Array.from(atob(VAPID.replace(/-/g,'+').replace(/_/g,'/')), function(c){ return c.charCodeAt(0); });
             navigator.serviceWorker.ready.then(function(r){
                 return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-            }).then(function(sub){ return window.savePushSub(sub.endpoint); })
+            }).then(function(sub){ return window.savePushSub(sub.toJSON()); })
               .catch(function(e){ tersimpan = ''; console.warn('Daftar push gagal:', e); });
         }
         var $ = function(id){ return document.getElementById(id); };
@@ -7906,7 +7920,7 @@ lucide.createIcons();
                 if (t.userId === u.uid && t.processedAt && t.status !== 'pending') {
                     var ok = t.status === 'approved';
                     out.push({ key: t.id + ':' + t.status, at: t.processedAt,
-                        title: 'Transaksi ' + (ok ? 'berhasil' : 'ditolak'),
+                        title: jenis + ' ' + (ok ? 'berhasil' : 'ditolak'),
                         body: jenis + ' ' + rp + (ok ? ' sudah disetujui Admin.' : ' ditolak Admin.') });
                 }
                 if (staff && t.status === 'pending') {
@@ -7915,12 +7929,14 @@ lucide.createIcons();
                         body: (t.userNama || 'Member') + ' mengajukan ' + rp + '.' });
                 }
             });
+            if (!staff) (window.__announcements || []).forEach(function(a){
+                if (Date.now() - new Date(a.createdAt) < 7 * 864e5) out.push({ key: 'ann:' + a.id, at: a.createdAt, title: a.title || 'Pengumuman', body: a.message || '' });
+            });
             return out.sort(function(a,b){ return new Date(b.at) - new Date(a.at); }).slice(0, 30);
         }
 
         function phone(n){
             if (!('Notification' in window) || Notification.permission !== 'granted') return;
-            if (tersimpan && n.title === 'Transaksi berhasil') return; // sudah dikirim lewat server push
             var opt = { body: n.body, tag: n.key, icon: 'logo.png' };
             var plain = function(){ try { new Notification(n.title, opt); } catch(e){} };
             if (!navigator.serviceWorker) return plain();
@@ -7969,10 +7985,19 @@ lucide.createIcons();
                 render();
                 daftarHP();
             },
-            push: function(subs, token){
-                if (!subs || !subs.length) return;
-                fetch(PUSH_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ subs: subs }) })
-                    .catch(function(e){ console.warn('Push gagal:', e); });
+            push: function(subs, token, msg, diam){
+                var info = function(t){ console.log(t); if (diam) return; setTimeout(function(){ window.showToast(t); }, 1500); };
+                subs = (subs || []).filter(function(x){ return x && x.keys; });
+                if (!subs.length) return info('Notif HP tidak terkirim: member belum mengaktifkan notifikasi.');
+                if (PUSH_URL.indexOf('http') !== 0) return info('Notif HP tidak terkirim: alamat Worker belum diisi.');
+                var kirim = [];
+                for (var i = 0; i < subs.length; i += 40) kirim.push(fetch(PUSH_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ subs: subs.slice(i, i + 40), msg: msg }) })
+                    .then(function(r){ if (!r.ok) throw new Error('Worker ' + r.status); return r.json(); }));
+                Promise.all(kirim).then(function(res){
+                    var kode = [].concat.apply([], res.map(function(r){ return r.hasil; }));
+                    var ok = kode.filter(function(k){ return k === 201 || k === 200; }).length;
+                    info('Notif HP terkirim ' + ok + '/' + kode.length + (ok < kode.length ? ' (kode ' + kode.join(',') + ')' : ''));
+                }).catch(function(e){ info('Notif HP gagal: ' + e.message); });
             },
             toggle: function(){
                 var p = $('notif-panel');
